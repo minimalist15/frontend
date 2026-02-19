@@ -1,0 +1,2588 @@
+﻿<!DOCTYPE html>
+<html lang="it" prefix="og: https://ogp.me/ns#">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kenya Safari Flow - Safari e Water Experience in Kenya</title>
+<meta name="description" content="Safari e gite in acqua in Kenya: Tsavo Est/Ovest, Amboseli, Taita Hills, Masai Mara e Lago Nakuru. Itinerari modulari 5-14 giorni con alloggi economy, business e luxury.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://www.kenyasafariflow.it/">
+<meta property="og:title" content="Kenya Safari Flow - Safari e Water Experience in Kenya">
+<meta property="og:description" content="Itinerari Kenya su misura con safari e uscite in acqua. Classi economy, business e luxury.">
+<meta property="og:type" content="website">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"TravelAgency","name":"Kenya Safari Flow","description":"Safari e gite in acqua in Kenya dal 2006","url":"https://www.kenyasafariflow.it","telephone":"+39-02-1234-5678","foundingDate":"2006","aggregateRating":{"@type":"AggregateRating","ratingValue":"4.97","bestRating":"5","ratingCount":"3412"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ================================================================
+   DESIGN TOKENS
+================================================================ */
+:root {
+  --c-black:  #1F1711;
+  --c-earth:  #2B2016;
+  --c-ember:  #3A2A1D;
+  --c-brown:  #523926;
+  --c-sienna: #A15E36;
+  --c-amber:  #E0A35A;
+  --c-gold:   #EBC27F;
+  --c-gilt:   #F4DBAF;
+  --c-sand:   #FBF2DE;
+  --c-cream:  #FFF9EE;
+  --c-muted:  rgba(251,242,222,.74);
+  --c-subtle: rgba(235,194,127,.23);
+  --nav-h: 76px;
+  --ease-expo: cubic-bezier(.16,1,.3,1);
+  --ease-circ: cubic-bezier(.77,0,.175,1);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{font-size:16px;scroll-behavior:auto}
+body{
+  background:var(--c-black);
+  color:var(--c-sand);
+  font-family:'DM Sans',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  cursor:none;
+}
+::selection{background:var(--c-gold);color:var(--c-black)}
+img,svg{display:block}
+a{color:inherit;text-decoration:none}
+button{cursor:none;font-family:inherit}
+
+/* GRAIN */
+body::after{
+  content:'';
+  position:fixed;inset:0;
+  z-index:9997;
+  pointer-events:none;
+  opacity:.032;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size:180px;
+  animation:grain .4s steps(1) infinite;
+}
+@keyframes grain{
+  0%{background-position:0 0}20%{background-position:-8% -12%}
+  40%{background-position:12% 8%}60%{background-position:-6% 18%}
+  80%{background-position:16% -6%}100%{background-position:0 0}
+}
+
+/* ================================================================
+   CURSOR
+================================================================ */
+#cur-dot,#cur-ring{
+  position:fixed;pointer-events:none;z-index:9999;
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+}
+#cur-dot{
+  width:8px;height:8px;
+  background:var(--c-gold);
+  mix-blend-mode:difference;
+  transition:width .25s,height .25s,opacity .25s;
+}
+#cur-ring{
+  width:42px;height:42px;
+  border:1px solid rgba(212,164,76,.45);
+  transition:width .5s var(--ease-expo),height .5s var(--ease-expo),border-color .3s,background .3s;
+}
+#cur-label{
+  position:fixed;pointer-events:none;z-index:9999;
+  font-size:.58rem;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--c-gold);opacity:0;
+  transform:translate(-50%,-50%);white-space:nowrap;
+  transition:opacity .25s;
+  font-family:'Cinzel',serif;
+}
+.is-hovering #cur-dot{width:0;height:0}
+.is-hovering #cur-ring{width:88px;height:88px;background:rgba(212,164,76,.07);border-color:var(--c-gold)}
+.is-hovering #cur-label{opacity:1}
+.is-hovering-btn #cur-dot{width:0;height:0}
+.is-hovering-btn #cur-ring{width:56px;height:56px;background:rgba(212,164,76,.1);border-color:var(--c-gold)}
+
+/* ================================================================
+   LOADER
+================================================================ */
+#loader{
+  position:fixed;inset:0;z-index:10000;
+  background:var(--c-black);
+  display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:28px;
+}
+.loader-logo{
+  font-family:'Cinzel',serif;
+  font-size:1rem;letter-spacing:.6em;
+  color:var(--c-gold);opacity:0;
+}
+.loader-bar-bg{width:180px;height:1px;background:rgba(212,164,76,.1);position:relative;overflow:hidden}
+.loader-bar-fill{position:absolute;inset:0;width:0%;background:var(--c-gold);transition:width .2s}
+.loader-num{
+  font-family:'Playfair Display',serif;
+  font-size:2.8rem;font-weight:400;
+  color:var(--c-sand);opacity:0;
+}
+
+/* ================================================================
+   TRANSITION WIPE
+================================================================ */
+#page-wipe{
+  position:fixed;inset:0;z-index:5000;
+  background:var(--c-ember);
+  transform:translateY(100%);
+  pointer-events:none;
+}
+
+/* ================================================================
+   NAVIGATION
+================================================================ */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  height:var(--nav-h);z-index:500;
+  padding:0 5vw;
+  display:flex;align-items:center;justify-content:space-between;
+}
+nav::before{
+  content:'';
+  position:absolute;inset:0;
+  background:linear-gradient(to bottom,rgba(31,23,17,.72),transparent);
+  transition:background .4s;
+  pointer-events:none;
+}
+nav.solid::before{
+  background:rgba(43,32,22,.82);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(212,164,76,.07);
+}
+.nav-logo{
+  position:relative;z-index:1;
+  font-family:'Cinzel',serif;
+  font-size:.95rem;letter-spacing:.38em;
+  color:var(--c-gold);
+  display:flex;align-items:center;gap:10px;
+}
+.nav-logo::before{
+  content:'';width:18px;height:1px;
+  background:var(--c-gold);opacity:.5;
+}
+.nav-links{
+  position:relative;z-index:1;
+  display:flex;align-items:center;gap:44px;list-style:none;
+}
+.nav-links a{
+  font-size:.7rem;font-weight:400;
+  letter-spacing:.22em;text-transform:uppercase;
+  color:var(--c-sand);opacity:.55;
+  transition:opacity .3s,color .3s;
+  position:relative;
+}
+.nav-links a::after{
+  content:'';
+  position:absolute;bottom:-3px;left:0;right:0;
+  height:1px;background:var(--c-gold);
+  transform:scaleX(0);transform-origin:right;
+  transition:transform .4s var(--ease-expo);
+}
+.nav-links a:hover,.nav-links a.active{opacity:1;color:var(--c-gold)}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{
+  position:relative;z-index:1;
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-black);background:var(--c-gold);
+  padding:11px 24px;overflow:hidden;
+  transition:color .3s;
+}
+.nav-cta::before{
+  content:'';position:absolute;inset:0;
+  background:var(--c-sand);transform:translateX(-101%);
+  transition:transform .4s var(--ease-expo);
+}
+.nav-cta:hover::before{transform:translateX(0)}
+.nav-cta span{position:relative;z-index:1}
+
+/* ================================================================
+   PAGES SYSTEM
+================================================================ */
+.page{
+  position:fixed;inset:0;
+  overflow-y:auto;overflow-x:hidden;
+  opacity:0;pointer-events:none;
+  transition:none;
+  padding-top:var(--nav-h);
+}
+.page.active{
+  opacity:1;pointer-events:all;
+  position:relative;
+  overflow:visible;
+}
+
+/* ================================================================
+   SCROLL PROGRESS
+================================================================ */
+#progress{
+  position:fixed;top:0;left:0;height:2px;
+  background:var(--c-gold);z-index:501;
+  transform-origin:left;transform:scaleX(0);
+  width:100%;
+}
+
+/* ================================================================
+   UTILITY CLASSES
+================================================================ */
+.section-label{
+  display:flex;align-items:center;gap:14px;
+  font-size:.63rem;letter-spacing:.48em;text-transform:uppercase;
+  color:var(--c-gold);font-family:'Cinzel',serif;margin-bottom:22px;
+}
+.section-label::before{
+  content:'';width:34px;height:1px;
+  background:var(--c-gold);opacity:.5;
+}
+.eyebrow{
+  font-size:.63rem;letter-spacing:.42em;text-transform:uppercase;
+  color:var(--c-gold);font-family:'Cinzel',serif;
+}
+.display-xl{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(3.5rem,8vw,8rem);
+  font-weight:400;line-height:.92;letter-spacing:-.03em;
+}
+.display-xl em{font-style:italic;color:var(--c-gold)}
+.display-lg{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.4rem,5vw,4.8rem);
+  font-weight:400;line-height:1;letter-spacing:-.025em;
+}
+.display-lg em{font-style:italic;color:var(--c-gold)}
+.display-md{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.8rem,3vw,3rem);
+  font-weight:400;line-height:1.05;letter-spacing:-.02em;
+}
+.display-md em{font-style:italic;color:var(--c-gold)}
+.body-lg{font-size:.98rem;line-height:1.82;color:var(--c-muted)}
+.body-sm{font-size:.85rem;line-height:1.75;color:var(--c-muted)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+/* BUTTONS */
+.btn-fill{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-black);background:var(--c-gold);
+  padding:15px 32px;overflow:hidden;position:relative;
+  transition:color .3s;
+}
+.btn-fill::before{
+  content:'';position:absolute;inset:0;
+  background:var(--c-sand);transform:translateY(101%);
+  transition:transform .4s var(--ease-expo);
+}
+.btn-fill:hover::before{transform:translateY(0)}
+.btn-fill span,.btn-fill svg{position:relative;z-index:1}
+
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:12px;
+  font-size:.7rem;font-weight:400;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-sand);opacity:.5;
+  transition:opacity .3s,color .3s;
+}
+.btn-ghost:hover{opacity:1;color:var(--c-gold)}
+.btn-ghost .line{width:30px;height:1px;background:currentColor;transition:width .4s var(--ease-expo)}
+.btn-ghost:hover .line{width:50px}
+
+.btn-outline-gold{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.68rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-gold);border:1px solid rgba(212,164,76,.35);
+  padding:13px 26px;overflow:hidden;position:relative;
+  transition:color .3s,border-color .3s;
+}
+.btn-outline-gold::before{
+  content:'';position:absolute;inset:0;
+  background:var(--c-gold);transform:translateX(-101%);
+  transition:transform .4s var(--ease-expo);z-index:0;
+}
+.btn-outline-gold:hover{color:var(--c-black);border-color:var(--c-gold)}
+.btn-outline-gold:hover::before{transform:translateX(0)}
+.btn-outline-gold span,.btn-outline-gold svg{position:relative;z-index:1}
+
+/* ================================================================
+   SVG ICON SYSTEM
+================================================================ */
+.icon{display:inline-block;flex-shrink:0;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm{width:16px;height:16px;stroke-width:1.5}
+.icon-md{width:22px;height:22px;stroke-width:1.3}
+.icon-lg{width:32px;height:32px;stroke-width:1.2}
+.icon-xl{width:48px;height:48px;stroke-width:1}
+
+/* ================================================================
+   HOME PAGE
+================================================================ */
+#page-home{padding-top:0}
+
+/* HERO */
+.hero{
+  height:100vh;min-height:660px;
+  position:relative;display:grid;
+  grid-template-rows:1fr auto;overflow:hidden;
+}
+#hero-video{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  z-index:0;
+  filter:saturate(1.05) contrast(1.02) brightness(.72);
+}
+#hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:1;opacity:.52;
+  mix-blend-mode:multiply;
+}
+.hero::before{
+  content:'';
+  position:absolute;inset:0;
+  z-index:2;pointer-events:none;
+  background:
+    radial-gradient(circle at 18% 28%,rgba(244,219,175,.2),transparent 45%),
+    linear-gradient(to top,rgba(31,23,17,.66) 5%,rgba(31,23,17,.18) 55%,rgba(31,23,17,.3) 100%);
+}
+body.hero-video-ready #hero-canvas{opacity:.22}
+body.hero-video-ready .hero::before{
+  background:
+    radial-gradient(circle at 18% 28%,rgba(244,219,175,.18),transparent 45%),
+    linear-gradient(to top,rgba(31,23,17,.56) 5%,rgba(31,23,17,.12) 55%,rgba(31,23,17,.24) 100%);
+}
+.hero-badge{
+  position:absolute;right:5vw;top:50%;
+  transform:translateY(-50%);z-index:5;
+  width:120px;height:120px;
+  border-radius:50%;
+  border:1px solid rgba(212,164,76,.18);
+  display:flex;align-items:center;justify-content:center;
+  animation:badgeSpin 24s linear infinite;
+}
+.hero-badge-inner{animation:badgeUnspin 24s linear infinite;text-align:center}
+@keyframes badgeSpin{to{transform:translateY(-50%) rotate(360deg)}}
+@keyframes badgeUnspin{to{transform:rotate(-360deg)}}
+.hero-badge .bn{
+  font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;
+  color:var(--c-gold);line-height:1;display:block
+}
+.hero-badge .bl{
+  font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--c-muted);margin-top:3px
+}
+.hero-main{position:relative;z-index:5;padding:0 5vw 70px;align-self:end}
+.hero-kicker{
+  display:flex;align-items:center;gap:14px;margin-bottom:24px;
+  font-size:.63rem;letter-spacing:.45em;text-transform:uppercase;
+  color:var(--c-gold);font-family:'Cinzel',serif;
+}
+.hero-kicker-bar{width:44px;height:1px;background:var(--c-gold);opacity:.55}
+.hero-headline{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(4.5rem,11vw,12rem);
+  font-weight:400;line-height:.88;letter-spacing:-.03em;
+  margin-bottom:0;
+}
+.hero-headline em{font-style:italic;color:var(--c-gold)}
+.hero-headline .line{display:block;overflow:hidden}
+.hero-headline .inner{display:block}
+.hero-bot{
+  position:relative;z-index:5;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  padding:24px 5vw 36px;
+  border-top:1px solid rgba(212,164,76,.07);
+}
+.hero-desc{font-size:.88rem;line-height:1.72;color:var(--c-muted);max-width:300px}
+.hero-actions{display:flex;align-items:center;gap:28px}
+.scroll-cue{display:flex;align-items:center;gap:12px;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(237,216,168,.3)}
+.scroll-wheel{width:20px;height:32px;border:1px solid rgba(212,164,76,.2);border-radius:20px;position:relative;flex-shrink:0}
+.scroll-wheel::before{
+  content:'';position:absolute;left:50%;top:5px;
+  transform:translateX(-50%);
+  width:2px;height:6px;background:var(--c-gold);border-radius:2px;
+  animation:swh 2s ease-in-out infinite;
+}
+@keyframes swh{0%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,10px)}}
+
+/* HOME STATS */
+.home-stats{
+  padding:32px 5vw;
+  background:rgba(212,164,76,.05);
+  border-top:1px solid rgba(212,164,76,.1);
+  border-bottom:1px solid rgba(212,164,76,.1);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-col{
+  padding:20px 24px;text-align:center;
+  border-right:1px solid rgba(212,164,76,.08);
+}
+.stat-col:last-child{border-right:none}
+.stat-n{
+  font-family:'Playfair Display',serif;font-size:2.8rem;font-weight:400;
+  color:var(--c-gold);line-height:1;display:block;
+}
+.stat-l{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--c-muted);margin-top:5px}
+
+/* HOME MARQUEE */
+.marquee{
+  padding:16px 0;background:var(--c-gold);overflow:hidden;
+}
+.marquee-track{display:flex}
+.marquee-inner{
+  display:flex;gap:0;white-space:nowrap;
+  animation:mq 22s linear infinite;flex-shrink:0;
+}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mq-item{
+  display:inline-flex;align-items:center;gap:18px;padding:0 18px;
+  font-family:'Cinzel',serif;font-size:.68rem;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--c-black);font-weight:500;
+}
+.mq-dot{width:3px;height:3px;border-radius:50%;background:rgba(0,0,0,.35);flex-shrink:0}
+
+/* HOME PREVIEW GRID */
+.home-preview{padding:100px 5vw}
+.hp-header{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px}
+.hp-grid{
+  display:grid;
+  grid-template-columns:1.5fr 1fr 1fr;
+  grid-template-rows:280px 280px;
+  gap:16px;
+}
+.hp-card{
+  position:relative;overflow:hidden;
+  background:var(--c-ember);
+  cursor:none;
+}
+.hp-card:first-child{grid-row:1/3}
+.hp-card-bg{position:absolute;inset:0;transition:transform .7s var(--ease-expo)}
+.hp-card-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:.82;
+  filter:saturate(1.05) contrast(1.04);
+}
+.hp-card:hover .hp-card-bg{transform:scale(1.06)}
+.hp-card-veil{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(31,23,17,.64) 0%,rgba(31,23,17,.1) 60%,transparent 100%);
+}
+.hp-card-body{position:absolute;bottom:0;left:0;right:0;padding:26px}
+.hp-card-tag{
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--c-gold);font-family:'Cinzel',serif;margin-bottom:8px;
+}
+.hp-card-title{
+  font-family:'Playfair Display',serif;font-size:1.45rem;
+  font-weight:400;line-height:1.15;margin-bottom:10px;
+}
+.hp-card:first-child .hp-card-title{font-size:1.9rem}
+.hp-card-arrow{
+  position:absolute;top:20px;right:20px;
+  width:40px;height:40px;
+  border:1px solid rgba(212,164,76,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-gold);
+  opacity:0;transform:translateY(-8px);
+  transition:opacity .35s,transform .35s;
+}
+.hp-card:hover .hp-card-arrow{opacity:1;transform:translateY(0)}
+
+/* Background gradients for hp cards */
+.hpbg-1{background:linear-gradient(155deg,#193825 0%,#0C1F14 100%)}
+.hpbg-2{background:linear-gradient(155deg,#382612 0%,#201408 100%)}
+.hpbg-3{background:linear-gradient(155deg,#163146 0%,#0C1A26 100%)}
+.hpbg-4{background:linear-gradient(155deg,#34251A 0%,#1C130D 100%)}
+.hpbg-5{background:linear-gradient(155deg,#1A3429 0%,#0E1F18 100%)}
+
+/* HOME ZONE ATLAS */
+.zone-atlas{
+  padding:24px 5vw 110px;
+}
+.za-head{
+  display:grid;
+  grid-template-columns:1.1fr .9fr;
+  gap:26px;
+  align-items:end;
+  margin-bottom:28px;
+}
+.za-layout{
+  display:grid;
+  grid-template-columns:minmax(280px,420px) minmax(0,1fr);
+  gap:16px;
+  align-items:start;
+}
+.za-list{display:grid;gap:10px}
+.za-list{
+  max-height:540px;
+  overflow:auto;
+  padding-right:4px;
+}
+.za-list::-webkit-scrollbar{width:8px}
+.za-list::-webkit-scrollbar-track{background:rgba(255,249,238,.05)}
+.za-list::-webkit-scrollbar-thumb{background:rgba(244,219,175,.28)}
+.zone-card{
+  position:relative;
+  border:1px solid rgba(224,181,103,.25);
+  background:linear-gradient(145deg,rgba(255,249,238,.08),rgba(255,249,238,.03));
+  padding:16px 18px;
+  cursor:none;
+  transition:border-color .25s,background .25s,transform .25s,box-shadow .25s;
+}
+.zone-card:hover,.zone-card.active{
+  transform:translateY(-2px);
+  border-color:rgba(244,219,175,.55);
+  background:linear-gradient(145deg,rgba(255,249,238,.14),rgba(255,249,238,.05));
+  box-shadow:0 10px 22px rgba(0,0,0,.18);
+}
+.zone-card:focus-visible{
+  outline:2px solid rgba(244,219,175,.8);
+  outline-offset:2px;
+}
+.zone-meta{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:8px;
+}
+.zone-chip{
+  font-size:.58rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--c-gold);
+  font-family:'Cinzel',serif;
+}
+.zone-loc{
+  font-size:.62rem;
+  color:var(--c-muted);
+  text-transform:uppercase;
+  letter-spacing:.16em;
+}
+.zone-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.42rem;
+  line-height:1.1;
+  margin-bottom:6px;
+}
+.zone-copy{
+  font-size:.83rem;
+  color:var(--c-muted);
+}
+.za-map-panel{
+  position:relative;
+  border:1px solid rgba(224,181,103,.24);
+  background:linear-gradient(150deg,rgba(255,249,238,.08),rgba(255,249,238,.02));
+  padding:14px;
+}
+.kenya-map-shell{
+  position:relative;
+  border:1px solid rgba(224,181,103,.22);
+  background:
+    radial-gradient(circle at 84% 16%,rgba(244,219,175,.22),transparent 40%),
+    linear-gradient(145deg,rgba(27,21,15,.96),rgba(43,32,22,.82));
+  min-height:540px;
+}
+#kenya-real-map{
+  width:100%;
+  height:540px;
+  display:block;
+}
+.km-grid line{
+  stroke:rgba(244,219,175,.08);
+  stroke-width:1;
+}
+.km-country{
+  fill:rgba(244,219,175,.16);
+  stroke:rgba(244,219,175,.72);
+  stroke-width:2.2;
+}
+.km-route{
+  fill:none;
+  stroke-width:3.2;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:10 7;
+  opacity:.32;
+  animation:kmFlow 4.2s linear infinite;
+  transition:opacity .22s,stroke-width .22s,filter .22s;
+}
+.km-route.active{
+  opacity:1;
+  stroke-width:4.4;
+  filter:drop-shadow(0 0 8px currentColor);
+}
+@keyframes kmFlow{to{stroke-dashoffset:-70}}
+.km-point-halo{
+  fill:rgba(244,219,175,.18);
+  opacity:.55;
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:kmPulse 2.6s ease-out infinite;
+}
+@keyframes kmPulse{
+  0%{opacity:.5;transform:scale(.72)}
+  100%{opacity:0;transform:scale(1.8)}
+}
+.km-point{
+  fill:var(--c-gold);
+  stroke:rgba(31,23,17,.85);
+  stroke-width:1;
+  transition:transform .2s,fill .2s;
+}
+.km-point.active{fill:#FFDFA4}
+.km-label{
+  font-size:12px;
+  fill:rgba(255,245,224,.9);
+  font-family:'DM Sans',sans-serif;
+  letter-spacing:.02em;
+}
+.km-caption{
+  margin-top:10px;
+  font-size:.8rem;
+  color:var(--c-muted);
+}
+
+/* ================================================================
+   SAFARI PAGE
+================================================================ */
+.safari-hero{
+  padding:100px 5vw 70px;
+  border-bottom:1px solid rgba(212,164,76,.08);
+  display:flex;align-items:flex-end;justify-content:space-between;gap:40px;
+}
+.safari-grid{padding:80px 5vw;display:flex;flex-direction:column;gap:1px;background:rgba(212,164,76,.07)}
+.safari-row{
+  display:grid;grid-template-columns:1fr 2fr auto;
+  align-items:center;gap:0;
+  background:var(--c-black);
+  padding:40px 48px;
+  border-bottom:1px solid rgba(212,164,76,.07);
+  cursor:none;
+  transition:background .4s;
+  position:relative;overflow:hidden;
+}
+.safari-row::before{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--c-gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-expo);
+}
+.safari-row:hover{background:rgba(212,164,76,.03)}
+.safari-row:hover::before{transform:scaleX(1)}
+.sr-num{
+  font-family:'Playfair Display',serif;font-size:3.5rem;font-weight:400;
+  color:rgba(212,164,76,.1);line-height:1;
+  transition:color .3s;
+}
+.safari-row:hover .sr-num{color:rgba(212,164,76,.2)}
+.sr-info{padding:0 40px}
+.sr-tag{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--c-gold);font-family:'Cinzel',serif;margin-bottom:10px}
+.sr-title{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;line-height:1.1;margin-bottom:14px}
+.sr-meta{display:flex;gap:28px;flex-wrap:wrap}
+.sr-meta-item{display:flex;align-items:center;gap:8px;font-size:.75rem;color:var(--c-muted)}
+.sr-right{display:flex;flex-direction:column;align-items:flex-end;gap:16px;min-width:180px}
+.sr-price{
+  font-family:'Playfair Display',serif;font-size:1.7rem;font-weight:400;
+  color:var(--c-gold);white-space:nowrap;
+}
+.sr-price span{font-family:'DM Sans',sans-serif;font-size:.68rem;color:var(--c-muted);font-weight:300}
+.sr-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.65rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-gold);border:1px solid rgba(212,164,76,.25);
+  padding:10px 20px;
+  transition:background .3s,border-color .3s,color .3s;
+}
+.safari-row:hover .sr-btn{background:var(--c-gold);border-color:var(--c-gold);color:var(--c-black)}
+
+/* ================================================================
+   ESPERIENZE PAGE
+================================================================ */
+.exp-hero{padding:100px 5vw 80px}
+.exp-hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:10vw;align-items:center;margin-top:60px}
+.exp-canvas-wrap{
+  position:relative;aspect-ratio:4/5;background:var(--c-ember);overflow:hidden;
+}
+.exp-canvas-wrap::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 60% 30%,rgba(200,120,40,.15),transparent 60%);
+}
+#exp-canvas{position:absolute;inset:0;width:100%;height:100%}
+.exp-award{
+  position:absolute;bottom:-20px;left:-20px;
+  background:var(--c-gold);color:var(--c-black);
+  padding:24px 28px;z-index:2;
+}
+.exp-award .awn{font-family:'Playfair Display',serif;font-size:2.2rem;line-height:1}
+.exp-award .awl{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;font-weight:500;margin-top:4px}
+.exp-frame{
+  position:absolute;top:-20px;right:-20px;
+  width:55%;height:42%;
+  border:1px solid rgba(212,164,76,.18);pointer-events:none;z-index:2;
+}
+.exp-stat-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  background:rgba(212,164,76,.08);
+  border:1px solid rgba(212,164,76,.08);
+  margin-top:40px;
+}
+.exp-stat{background:var(--c-black);padding:24px 20px;transition:background .3s}
+.exp-stat:hover{background:rgba(212,164,76,.03)}
+.exp-stat .esn{
+  font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:400;
+  color:var(--c-gold);line-height:1;display:block;margin-bottom:5px;
+}
+.exp-stat .esl{font-size:.65rem;letter-spacing:.15em;text-transform:uppercase;color:var(--c-muted)}
+
+/* FEATURES GRID */
+.features-section{padding:100px 5vw;border-top:1px solid rgba(212,164,76,.07)}
+.feat-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(212,164,76,.07);
+  border:1px solid rgba(212,164,76,.07);margin-top:60px;
+}
+.feat-card{
+  background:var(--c-black);padding:44px 38px;
+  position:relative;overflow:hidden;
+  cursor:none;transition:background .4s;
+}
+.feat-card::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--c-gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .5s var(--ease-expo);
+}
+.feat-card:hover{background:rgba(212,164,76,.03)}
+.feat-card:hover::after{transform:scaleX(1)}
+.feat-idx{
+  font-family:'Playfair Display',serif;font-size:4rem;font-weight:400;
+  color:rgba(212,164,76,.05);position:absolute;top:24px;right:24px;
+  line-height:1;transition:color .4s;
+}
+.feat-card:hover .feat-idx{color:rgba(212,164,76,.1)}
+.feat-icon-wrap{
+  width:52px;height:52px;
+  border:1px solid rgba(212,164,76,.15);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-gold);margin-bottom:24px;
+  transition:background .3s,border-color .3s;
+}
+.feat-card:hover .feat-icon-wrap{background:rgba(212,164,76,.08);border-color:rgba(212,164,76,.3)}
+.feat-title{
+  font-family:'Playfair Display',serif;font-size:1.25rem;
+  font-weight:400;margin-bottom:12px;
+}
+.feat-desc{font-size:.85rem;color:var(--c-muted);line-height:1.75}
+.feat-more{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--c-gold);opacity:0;margin-top:16px;
+  transition:opacity .3s;
+}
+.feat-card:hover .feat-more{opacity:1}
+
+/* ================================================================
+   DESTINAZIONI PAGE
+================================================================ */
+.dest-hero{padding:100px 5vw 60px}
+.dest-grid{
+  display:grid;grid-template-columns:repeat(2,1fr);gap:16px;
+  padding:0 5vw 100px;
+}
+.dest-card{
+  position:relative;background:var(--c-ember);
+  padding:48px 44px;overflow:hidden;cursor:none;
+  border:1px solid rgba(212,164,76,.07);
+  transition:border-color .4s,background .4s;
+}
+.dest-card:hover{border-color:rgba(212,164,76,.25);background:rgba(212,164,76,.025)}
+.dest-card-photo{
+  position:relative;
+  height:190px;
+  margin:-48px -44px 24px;
+  overflow:hidden;
+  border-bottom:1px solid rgba(212,164,76,.12);
+}
+.dest-card-photo img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .7s var(--ease-expo);
+}
+.dest-card:hover .dest-card-photo img{transform:scale(1.05)}
+.dest-card-num{
+  font-family:'Playfair Display',serif;font-size:6rem;font-weight:400;
+  color:rgba(212,164,76,.05);position:absolute;right:28px;top:20px;
+  line-height:1;transition:color .3s;
+}
+.dest-card:hover .dest-card-num{color:rgba(212,164,76,.1)}
+.dest-card-icon{
+  width:48px;height:48px;border:1px solid rgba(212,164,76,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-gold);margin-bottom:24px;
+}
+.dest-card-label{font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:var(--c-gold);font-family:'Cinzel',serif;margin-bottom:10px}
+.dest-card-name{
+  font-family:'Playfair Display',serif;font-size:2rem;
+  font-weight:400;line-height:1.1;margin-bottom:16px;
+}
+.dest-card-desc{font-size:.87rem;color:var(--c-muted);line-height:1.75;margin-bottom:24px}
+.dest-card-tags{display:flex;flex-wrap:wrap;gap:8px}
+.dest-tag{
+  font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;
+  border:1px solid rgba(212,164,76,.18);
+  color:rgba(212,164,76,.7);padding:5px 12px;
+}
+
+/* Kenya MAP SVG */
+.dest-map-section{padding:80px 5vw;border-top:1px solid rgba(212,164,76,.08)}
+.dest-map-wrap{position:relative;max-width:900px;margin:50px auto 0}
+.dest-map-svg{width:100%;height:auto}
+.map-pin{cursor:none;transition:transform .3s}
+.map-pin:hover{transform:scale(1.2)}
+.map-pin-circle{fill:var(--c-gold);opacity:.8}
+.map-pin-pulse{
+  fill:none;stroke:var(--c-gold);stroke-width:2;opacity:.4;
+  animation:pulse 2.5s ease-out infinite;
+}
+@keyframes pulse{0%{r:8;opacity:.4}100%{r:22;opacity:0}}
+
+/* ================================================================
+   RECENSIONI PAGE
+================================================================ */
+.rec-hero{padding:100px 5vw 80px;border-bottom:1px solid rgba(212,164,76,.08)}
+.rec-hero-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:40px;margin-top:40px}
+.rec-score{text-align:right}
+.rec-score .big{
+  font-family:'Playfair Display',serif;font-size:5rem;font-weight:400;
+  color:var(--c-gold);line-height:1;
+}
+.rec-score .stars{color:var(--c-gold);font-size:.9rem;letter-spacing:4px;margin-top:4px}
+.rec-score .cnt{font-size:.72rem;color:var(--c-muted);margin-top:6px;letter-spacing:.1em}
+.rec-grid{
+  padding:80px 5vw;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:16px;
+}
+.rec-card{
+  border:1px solid rgba(212,164,76,.1);
+  padding:36px 30px;background:var(--c-black);
+  position:relative;transition:border-color .4s,transform .4s;
+}
+.rec-card:hover{border-color:rgba(212,164,76,.28);transform:translateY(-4px)}
+.rec-qm{
+  font-family:'Playfair Display',serif;font-size:4rem;
+  color:var(--c-gold);opacity:.1;line-height:.7;margin-bottom:14px;
+}
+.rec-stars{color:var(--c-gold);font-size:.7rem;margin-bottom:14px;letter-spacing:3px}
+.rec-text{
+  font-family:'Playfair Display',serif;font-style:italic;
+  font-size:.98rem;line-height:1.65;
+  color:rgba(237,216,168,.75);margin-bottom:26px;
+}
+.rec-author{display:flex;align-items:center;gap:12px}
+.rec-av{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--c-gold),var(--c-sienna));
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:500;color:var(--c-black);
+  font-family:'Cinzel',serif;flex-shrink:0;
+}
+.rec-name{font-size:.82rem;font-weight:500;color:var(--c-sand)}
+.rec-from{font-size:.7rem;color:var(--c-muted);margin-top:2px}
+.rec-safari-tag{
+  position:absolute;top:20px;right:20px;
+  font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-gold);border:1px solid rgba(212,164,76,.15);
+  padding:4px 10px;font-family:'Cinzel',serif;
+}
+
+/* ================================================================
+   CONTATTI PAGE
+================================================================ */
+.contact-wrap{
+  padding:100px 5vw;
+  display:grid;grid-template-columns:1fr 1fr;gap:10vw;
+}
+.contact-info h2{margin-bottom:28px}
+.contact-info .body-lg{margin-bottom:40px}
+.contact-list{display:flex;flex-direction:column;gap:0}
+.contact-item{
+  display:flex;align-items:flex-start;gap:18px;
+  padding:24px 0;
+  border-bottom:1px solid rgba(212,164,76,.08);
+}
+.contact-item-icon{
+  width:42px;height:42px;
+  border:1px solid rgba(212,164,76,.18);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-gold);flex-shrink:0;margin-top:2px;
+}
+.contact-item-label{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--c-gold);margin-bottom:6px;font-family:'Cinzel',serif}
+.contact-item-val{font-size:.95rem;color:var(--c-sand)}
+
+.contact-form{padding:48px;border:1px solid rgba(212,164,76,.1);background:rgba(212,164,76,.025)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-group{margin-bottom:16px;position:relative}
+.form-label{
+  font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;
+  color:var(--c-gold);margin-bottom:8px;display:block;font-family:'Cinzel',serif;
+}
+.form-input{
+  width:100%;background:rgba(237,216,168,.06);
+  border:1px solid rgba(212,164,76,.18);
+  color:var(--c-sand);padding:14px 16px;
+  font-family:'DM Sans',sans-serif;font-size:.9rem;font-weight:300;
+  outline:none;transition:border-color .3s,background .3s;
+  -webkit-appearance:none;
+}
+.form-input::placeholder{color:rgba(237,216,168,.22)}
+.form-input:focus{border-color:rgba(212,164,76,.5);background:rgba(237,216,168,.09)}
+textarea.form-input{height:120px;resize:vertical}
+select.form-input{cursor:none}
+.form-select-wrap{position:relative}
+.form-select-arrow{
+  position:absolute;right:14px;top:50%;transform:translateY(-50%);
+  color:var(--c-gold);pointer-events:none;
+}
+.form-submit{
+  width:100%;background:var(--c-gold);border:none;
+  color:var(--c-black);padding:16px 24px;
+  font-family:'DM Sans',sans-serif;font-size:.72rem;font-weight:500;
+  letter-spacing:.2em;text-transform:uppercase;
+  position:relative;overflow:hidden;
+  transition:color .3s;
+}
+.form-submit::before{
+  content:'';position:absolute;inset:0;background:var(--c-sand);
+  transform:translateY(101%);transition:transform .4s var(--ease-expo);
+}
+.form-submit:hover::before{transform:translateY(0)}
+.form-submit span{position:relative;z-index:1}
+
+/* ================================================================
+   FOOTER
+================================================================ */
+footer{
+  background:var(--c-earth);border-top:1px solid rgba(212,164,76,.07);
+  padding:80px 5vw 38px;
+}
+.footer-grid{
+  display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:56px;
+  margin-bottom:64px;
+}
+.ft-logo{font-family:'Cinzel',serif;font-size:1rem;letter-spacing:.35em;color:var(--c-gold);display:block;margin-bottom:16px}
+.ft-tagline{font-size:.83rem;color:var(--c-muted);line-height:1.7;max-width:240px;margin-bottom:24px}
+.ft-cert{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--c-gold);border:1px solid rgba(212,164,76,.18);padding:6px 12px;
+}
+.ft-col h5{
+  font-family:'Cinzel',serif;font-size:.6rem;letter-spacing:.3em;
+  text-transform:uppercase;color:var(--c-gold);margin-bottom:20px;
+}
+.ft-col ul{list-style:none}
+.ft-col ul li{margin-bottom:9px}
+.ft-col ul li a{
+  font-size:.83rem;color:rgba(237,216,168,.38);
+  transition:color .3s;
+}
+.ft-col ul li a:hover{color:var(--c-gold)}
+.footer-bottom{
+  border-top:1px solid rgba(212,164,76,.06);
+  padding-top:26px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.footer-copy{font-size:.7rem;color:rgba(237,216,168,.2);letter-spacing:.06em}
+.footer-copy a{color:inherit;transition:color .3s}
+.footer-copy a:hover{color:var(--c-gold)}
+.footer-socials{display:flex;gap:10px}
+.soc{
+  width:34px;height:34px;
+  border:1px solid rgba(212,164,76,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(237,216,168,.3);
+  transition:border-color .3s,color .3s;
+}
+.soc:hover{border-color:var(--c-gold);color:var(--c-gold)}
+
+/* ================================================================
+   MODAL SYSTEM
+================================================================ */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(5,3,2,.92);
+  opacity:0;pointer-events:none;
+  transition:opacity .4s;
+  backdrop-filter:blur(8px);
+}
+.modal-backdrop.open{opacity:1;pointer-events:all}
+
+.modal{
+  position:fixed;
+  top:0;right:0;bottom:0;
+  width:min(680px,90vw);
+  z-index:1001;
+  background:var(--c-earth);
+  border-left:1px solid rgba(212,164,76,.12);
+  overflow-y:auto;
+  transform:translateX(100%);
+  transition:transform .6s var(--ease-expo);
+}
+.modal.open{transform:translateX(0)}
+.modal-close{
+  position:absolute;top:24px;right:24px;
+  width:44px;height:44px;
+  border:1px solid rgba(212,164,76,.18);
+  background:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-sand);z-index:2;
+  transition:border-color .3s,color .3s,background .3s;
+}
+.modal-close:hover{border-color:var(--c-gold);color:var(--c-gold);background:rgba(212,164,76,.07)}
+
+.modal-hero{
+  height:280px;position:relative;overflow:hidden;
+  flex-shrink:0;
+}
+.modal-hero-canvas{position:absolute;inset:0;width:100%;height:100%}
+.modal-hero-img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  opacity:.86;
+}
+.modal-hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(13,8,6,.98) 0%,rgba(13,8,6,.2) 100%);
+}
+.modal-hero-content{
+  position:absolute;bottom:0;left:0;right:0;
+  padding:28px 36px;
+}
+.modal-body{padding:36px}
+.modal-tag{
+  font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;
+  color:var(--c-gold);font-family:'Cinzel',serif;margin-bottom:10px;
+}
+.modal-title{
+  font-family:'Playfair Display',serif;font-size:2.2rem;
+  font-weight:400;line-height:1.05;margin-bottom:0;
+}
+.modal-price{
+  font-family:'Playfair Display',serif;font-size:1.4rem;
+  color:var(--c-gold);
+}
+.modal-price span{font-family:'DM Sans',sans-serif;font-size:.68rem;color:var(--c-muted);font-weight:300}
+.modal-quickfacts{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:rgba(212,164,76,.08);
+  border:1px solid rgba(212,164,76,.08);
+  margin:28px 0;
+}
+.mqf{background:var(--c-black);padding:18px 16px;text-align:center}
+.mqf-icon{display:flex;justify-content:center;margin-bottom:8px;color:var(--c-gold)}
+.mqf-val{font-family:'Playfair Display',serif;font-size:1rem;color:var(--c-sand);display:block;line-height:1.2}
+.mqf-lbl{font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;color:var(--c-muted)}
+
+.modal-section{margin-bottom:32px}
+.modal-section h4{
+  font-family:'Cinzel',serif;font-size:.62rem;letter-spacing:.35em;text-transform:uppercase;
+  color:var(--c-gold);margin-bottom:14px;padding-bottom:10px;
+  border-bottom:1px solid rgba(212,164,76,.1);
+}
+.modal-section p{font-size:.88rem;color:var(--c-muted);line-height:1.78}
+
+.itinerary-list{display:flex;flex-direction:column;gap:0}
+.itin-day{
+  display:flex;gap:20px;padding:16px 0;
+  border-bottom:1px solid rgba(212,164,76,.07);
+}
+.itin-day:last-child{border-bottom:none}
+.itin-num{
+  font-family:'Playfair Display',serif;font-size:.75rem;
+  color:var(--c-gold);width:52px;flex-shrink:0;padding-top:2px;
+  letter-spacing:.1em;
+}
+.itin-content{}
+.itin-title{font-size:.88rem;font-weight:500;color:var(--c-sand);margin-bottom:4px}
+.itin-desc{font-size:.8rem;color:var(--c-muted);line-height:1.65}
+
+.check-list{display:flex;flex-direction:column;gap:10px}
+.check-item{
+  display:flex;align-items:flex-start;gap:12px;
+  font-size:.83rem;color:var(--c-muted);
+}
+.check-item svg{flex-shrink:0;margin-top:2px}
+.check-item.in svg{color:var(--c-gold)}
+.check-item.ex svg{color:rgba(237,216,168,.25)}
+
+.modal-cta{
+  padding:28px 36px 36px;
+  border-top:1px solid rgba(212,164,76,.08);
+  display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+  justify-content:space-between;
+}
+
+/* ================================================================
+   FEATURE POPUP (centered modal)
+================================================================ */
+.feat-popup{
+  position:fixed;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0.92);
+  z-index:1002;
+  width:min(560px,90vw);
+  background:var(--c-earth);
+  border:1px solid rgba(212,164,76,.15);
+  padding:48px;
+  opacity:0;pointer-events:none;
+  transition:opacity .4s,transform .4s var(--ease-expo);
+}
+.feat-popup.open{opacity:1;transform:translate(-50%,-50%) scale(1);pointer-events:all}
+.feat-popup-close{
+  position:absolute;top:20px;right:20px;
+  width:40px;height:40px;
+  border:1px solid rgba(212,164,76,.18);background:none;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-sand);
+  transition:border-color .3s,color .3s;
+}
+.feat-popup-close:hover{border-color:var(--c-gold);color:var(--c-gold)}
+.feat-popup-icon{
+  width:56px;height:56px;
+  border:1px solid rgba(212,164,76,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--c-gold);margin-bottom:24px;
+}
+.feat-popup-title{
+  font-family:'Playfair Display',serif;font-size:1.8rem;
+  font-weight:400;margin-bottom:16px;
+}
+.feat-popup-body p{font-size:.88rem;color:var(--c-muted);line-height:1.8;margin-bottom:14px}
+.feat-popup-points{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.fpp-item{display:flex;align-items:center;gap:12px;font-size:.83rem;color:var(--c-muted)}
+.fpp-item svg{color:var(--c-gold);flex-shrink:0}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media(max-width:900px){
+  #hero-video{display:none}
+  #hero-canvas{opacity:.82;mix-blend-mode:normal}
+  .hp-grid{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px 220px}
+  .hp-card:first-child{grid-row:auto;grid-column:1/3}
+  .za-head{grid-template-columns:1fr}
+  .za-layout{grid-template-columns:1fr}
+  .za-list{max-height:none;overflow:visible;padding-right:0}
+  .kenya-map-shell{min-height:430px}
+  #kenya-real-map{height:430px}
+  .safari-row{grid-template-columns:1fr;gap:16px;padding:28px 24px}
+  .sr-num{display:none}
+  .sr-right{align-items:flex-start}
+  .feat-grid{grid-template-columns:1fr 1fr}
+  .dest-grid{grid-template-columns:1fr}
+  .rec-grid{grid-template-columns:1fr}
+  .contact-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:32px}
+  nav{padding:0 4vw}
+  .nav-links{display:none}
+}
+@media(max-width:640px){
+  .zone-meta{flex-direction:column;align-items:flex-start;gap:4px}
+  .kenya-map-shell{min-height:360px}
+  #kenya-real-map{height:360px}
+}
+@media (prefers-reduced-motion: reduce){
+  .km-route,
+  .km-point-halo{
+    animation:none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot"></div>
+<div id="cur-ring"></div>
+<div id="cur-label">Scopri</div>
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">KENYA SAFARI FLOW</div>
+  <div class="loader-bar-bg"><div class="loader-bar-fill" id="lbar"></div></div>
+  <div class="loader-num" id="lnum">0</div>
+</div>
+
+<!-- PAGE WIPE -->
+<div id="page-wipe"></div>
+
+<!-- MODAL BACKDROP -->
+<div class="modal-backdrop" id="modal-backdrop"></div>
+
+<!-- ================================================================
+     NAVIGATION
+================================================================ -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo" onclick="navigate('home',event)">KENYA SAFARI FLOW</a>
+  <ul class="nav-links">
+    <li><a href="#" data-page="safari"   onclick="navigate('safari',event)"   id="nav-safari">Safari</a></li>
+    <li><a href="#" data-page="esperienze" onclick="navigate('esperienze',event)" id="nav-esperienze">Esperienze</a></li>
+    <li><a href="#" data-page="destinazioni" onclick="navigate('destinazioni',event)" id="nav-destinazioni">Destinazioni</a></li>
+    <li><a href="#" data-page="recensioni" onclick="navigate('recensioni',event)" id="nav-recensioni">Recensioni</a></li>
+  </ul>
+  <a href="#" class="nav-cta" onclick="navigate('contatti',event)"><span>Prenota</span></a>
+</nav>
+
+<!-- ================================================================
+     PAGE: HOME
+================================================================ -->
+<div class="page active" id="page-home">
+  <header class="hero">
+    <video id="hero-video" autoplay muted loop playsinline preload="metadata" poster="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Elephant_running.jpg/1920px-Elephant_running.jpg">
+      <source src="https://assets.mixkit.co/videos/preview/mixkit-herd-of-zebras-on-the-savannah-4654-large.mp4" type="video/mp4">
+      <source src="https://videos.pexels.com/video-files/1573007/1573007-hd_1920_1080_25fps.mp4" type="video/mp4">
+    </video>
+    <canvas id="hero-canvas"></canvas>
+    <div class="hero-badge">
+      <div class="hero-badge-inner">
+        <span class="bn">97%</span>
+        <span class="bl">Ospiti<br>Soddisfatti</span>
+      </div>
+    </div>
+    <div class="hero-main">
+      <div class="hero-kicker"><div class="hero-kicker-bar"></div>Kenya - Safari e Acqua - Est. 2006</div>
+      <h1 class="hero-headline">
+        <span class="line"><span class="inner">L'Africa</span></span>
+        <span class="line"><span class="inner">nella sua <em>vera</em></span></span>
+        <span class="line"><span class="inner">essenza.</span></span>
+      </h1>
+    </div>
+    <div class="hero-bot">
+      <p class="hero-desc">Combinazioni su misura tra Tsavo Ovest, Tsavo Est, Amboseli, Taita Hills, Masai Mara e Lago Nakuru, con estensioni in acqua.</p>
+      <div class="hero-actions">
+        <a href="#" class="btn-fill" onclick="navigate('safari',event)">
+          <span>Scopri i Safari</span>
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#" class="btn-ghost" onclick="navigate('esperienze',event)">
+          <span class="line"></span><span>La nostra storia</span>
+        </a>
+      </div>
+      <div class="scroll-cue">
+        <div class="scroll-wheel"></div>
+        <span>Scorri</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- STATS -->
+  <div class="home-stats">
+    <div class="stat-col"><span class="stat-n" data-count="18">18</span><span class="stat-l">Anni di Esperienza</span></div>
+    <div class="stat-col"><span class="stat-n">3.400+</span><span class="stat-l">Ospiti Felici</span></div>
+    <div class="stat-col"><span class="stat-n" data-count="12">12</span><span class="stat-l">Rotte Esclusive</span></div>
+    <div class="stat-col"><span class="stat-n">97%</span><span class="stat-l">Soddisfazione</span></div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-inner">
+        <span class="mq-item">Tsavo East<span class="mq-dot"></span></span>
+        <span class="mq-item">Tsavo West<span class="mq-dot"></span></span>
+        <span class="mq-item">Amboseli<span class="mq-dot"></span></span>
+        <span class="mq-item">Taita Hills<span class="mq-dot"></span></span>
+        <span class="mq-item">Masai Mara<span class="mq-dot"></span></span>
+        <span class="mq-item">Lago Nakuru<span class="mq-dot"></span></span>
+        <span class="mq-item">Big Five<span class="mq-dot"></span></span>
+        <span class="mq-item">Guide Locali<span class="mq-dot"></span></span>
+        <span class="mq-item">Economy Business Luxury<span class="mq-dot"></span></span>
+        <span class="mq-item">Kisite Marine Park<span class="mq-dot"></span></span>
+      </div>
+      <div class="marquee-inner" aria-hidden="true">
+        <span class="mq-item">Tsavo East<span class="mq-dot"></span></span>
+        <span class="mq-item">Tsavo West<span class="mq-dot"></span></span>
+        <span class="mq-item">Amboseli<span class="mq-dot"></span></span>
+        <span class="mq-item">Taita Hills<span class="mq-dot"></span></span>
+        <span class="mq-item">Masai Mara<span class="mq-dot"></span></span>
+        <span class="mq-item">Lago Nakuru<span class="mq-dot"></span></span>
+        <span class="mq-item">Big Five<span class="mq-dot"></span></span>
+        <span class="mq-item">Guide Locali<span class="mq-dot"></span></span>
+        <span class="mq-item">Economy Business Luxury<span class="mq-dot"></span></span>
+        <span class="mq-item">Kisite Marine Park<span class="mq-dot"></span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- PREVIEW GRID -->
+  <div class="home-preview">
+    <div class="hp-header">
+      <div>
+        <div class="section-label">Safari in Evidenza</div>
+        <h2 class="display-lg">Combinazioni<br>Kenya <em>su misura</em></h2>
+      </div>
+      <a href="#" class="btn-ghost" onclick="navigate('safari',event)"><span class="line"></span><span>Tutti i Safari</span></a>
+    </div>
+    <div class="hp-grid">
+      <div class="hp-card" onclick="openSafariModal(0)" data-hover="Scopri">
+        <div class="hp-card-bg hpbg-1">
+          <img class="hp-card-img" loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Elephant_running.jpg/1920px-Elephant_running.jpg" alt="Tsavo East" referrerpolicy="no-referrer">
+        </div>
+        <div class="hp-card-veil"></div>
+        <div class="hp-card-arrow"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="hp-card-body">
+          <p class="hp-card-tag">Economy Flex - 5/7 Giorni</p>
+          <h3 class="hp-card-title">Tsavo East, Tsavo West e Taita Hills</h3>
+        </div>
+      </div>
+      <div class="hp-card" onclick="openSafariModal(1)" data-hover="Scopri">
+        <div class="hp-card-bg hpbg-2">
+          <img class="hp-card-img" loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg" alt="Amboseli" referrerpolicy="no-referrer">
+        </div>
+        <div class="hp-card-veil"></div>
+        <div class="hp-card-arrow"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="hp-card-body">
+          <p class="hp-card-tag">Business - 7/9 Giorni</p>
+          <h3 class="hp-card-title">Amboseli e Tsavo con estensione acqua</h3>
+        </div>
+      </div>
+      <div class="hp-card" onclick="openSafariModal(2)" data-hover="Scopri">
+        <div class="hp-card-bg hpbg-3">
+          <img class="hp-card-img" loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Sunset_in_the_Maasai_Mara_%2814003406221%29.jpg/1920px-Sunset_in_the_Maasai_Mara_%2814003406221%29.jpg" alt="Masai Mara" referrerpolicy="no-referrer">
+        </div>
+        <div class="hp-card-veil"></div>
+        <div class="hp-card-arrow"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="hp-card-body">
+          <p class="hp-card-tag">Signature - 8/10 Giorni</p>
+          <h3 class="hp-card-title">Masai Mara e Lago Nakuru</h3>
+        </div>
+      </div>
+      <div class="hp-card" onclick="openSafariModal(3)" data-hover="Scopri">
+        <div class="hp-card-bg hpbg-4">
+          <img class="hp-card-img" loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Kisite_Mpunguti_National_Park_%26_Reserve_%2824852129677%29.jpg/1920px-Kisite_Mpunguti_National_Park_%26_Reserve_%2824852129677%29.jpg" alt="Kisite Marine Park" referrerpolicy="no-referrer">
+        </div>
+        <div class="hp-card-veil"></div>
+        <div class="hp-card-arrow"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="hp-card-body">
+          <p class="hp-card-tag">Luxury - 10/12 Giorni</p>
+          <h3 class="hp-card-title">Mara, Tsavo e Oceano (Kisite)</h3>
+        </div>
+      </div>
+      <div class="hp-card" onclick="openSafariModal(4)" data-hover="Scopri">
+        <div class="hp-card-bg hpbg-5">
+          <img class="hp-card-img" loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Lake_Nakuru_National_Park_02_-_Lesser_Flamingo_%28Phoeniconaias_minor%29.jpg/1920px-Lake_Nakuru_National_Park_02_-_Lesser_Flamingo_%28Phoeniconaias_minor%29.jpg" alt="Lago Nakuru" referrerpolicy="no-referrer">
+        </div>
+        <div class="hp-card-veil"></div>
+        <div class="hp-card-arrow"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+        <div class="hp-card-body">
+          <p class="hp-card-tag">Tailor Made - 12/14 Giorni</p>
+          <h3 class="hp-card-title">Grand Kenya Loop multi-parco</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="zone-atlas">
+    <div class="za-head">
+      <div>
+        <div class="section-label">Mappa Reale</div>
+        <h2 class="display-md">Coordinate e giri<br><em>operativi in Kenya</em></h2>
+      </div>
+      <p class="body-sm">Itinerari ispirati ai giri più richiesti online: dai classici di 7-9 giorni ai loop estesi fino a 18 giorni, con opzioni safari + mare.</p>
+    </div>
+    <div class="za-layout">
+      <div class="za-list">
+        <article class="zone-card active" data-route-id="rift-classic" data-hover="Rift Classic" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Più Richiesto Online</span><span class="zone-loc">7-9 giorni</span></div>
+          <h3 class="zone-name">Rift Classic: Mara + Nakuru + Naivasha</h3>
+          <p class="zone-copy">Il mix più cercato: Big Five nel Mara, rinoceronti a Nakuru e attività soft a Naivasha/Hell's Gate.</p>
+        </article>
+        <article class="zone-card" data-route-id="tsavo-classic" data-hover="Tsavo Classic" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Sud-Est Kenya</span><span class="zone-loc">6-8 giorni</span></div>
+          <h3 class="zone-name">Tsavo Classic: East + West + Taita</h3>
+          <p class="zone-copy">Corridoio completo Tsavo con Mzima Springs, paesaggi vulcanici e grandi branchi di elefanti.</p>
+        </article>
+        <article class="zone-card" data-route-id="amboseli-tsavo" data-hover="Amboseli Tsavo" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Elefanti + Kilimanjaro</span><span class="zone-loc">7-10 giorni</span></div>
+          <h3 class="zone-name">Amboseli + Tsavo Explorer</h3>
+          <p class="zone-copy">Loop fotografico con i grandi branchi di Amboseli e proseguimento su Tsavo West/East.</p>
+        </article>
+        <article class="zone-card" data-route-id="samburu-laikipia" data-hover="Samburu" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Nord Kenya</span><span class="zone-loc">8-11 giorni</span></div>
+          <h3 class="zone-name">Samburu + Laikipia (Ol Pejeta)</h3>
+          <p class="zone-copy">Per chi cerca specie del nord (Special Five) e conservazione rinoceronti in Laikipia.</p>
+        </article>
+        <article class="zone-card" data-route-id="migration-plus" data-hover="Migration" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Stagionale</span><span class="zone-loc">8-10 giorni</span></div>
+          <h3 class="zone-name">Great Migration Plus</h3>
+          <p class="zone-copy">Permanenza estesa nel Mara (lug-ott), con chiusura su Nakuru o Naivasha.</p>
+        </article>
+        <article class="zone-card" data-route-id="bush-beach" data-hover="Bush Beach" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Safari + Oceano</span><span class="zone-loc">10-12 giorni</span></div>
+          <h3 class="zone-name">Bush &amp; Beach: Mara + Diani/Kisite</h3>
+          <p class="zone-copy">Combinazione molto richiesta: safari classico e 2-4 notti mare tra Diani e Kisite.</p>
+        </article>
+        <article class="zone-card" data-route-id="grand-kenya" data-hover="Grand Kenya" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Multi-Parco</span><span class="zone-loc">13-15 giorni</span></div>
+          <h3 class="zone-name">Grand Kenya Signature</h3>
+          <p class="zone-copy">Samburu, Ol Pejeta, Nakuru, Mara, Amboseli e Tsavo in un unico itinerario completo.</p>
+        </article>
+        <article class="zone-card" data-route-id="north-expedition" data-hover="North Expedition" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Fauna Rara</span><span class="zone-loc">14-16 giorni</span></div>
+          <h3 class="zone-name">Northern Expedition: Samburu + Meru</h3>
+          <p class="zone-copy">Viaggio lungo dedicato a specie rare del nord e parchi meno affollati.</p>
+        </article>
+        <article class="zone-card" data-route-id="flyin-honeymoon" data-hover="Fly-in" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Fly-in Premium</span><span class="zone-loc">9-11 giorni</span></div>
+          <h3 class="zone-name">Fly-in Honeymoon</h3>
+          <p class="zone-copy">Mara e Amboseli con voli interni e finale mare su Diani o Watamu.</p>
+        </article>
+        <article class="zone-card" data-route-id="ultimate-loop" data-hover="Ultimate Loop" tabindex="0">
+          <div class="zone-meta"><span class="zone-chip">Ultra Completo</span><span class="zone-loc">16-18 giorni</span></div>
+          <h3 class="zone-name">Ultimate Kenya Loop</h3>
+          <p class="zone-copy">Nord, Rift Valley, Mara, corridoio Amboseli-Tsavo e costa: il giro più completo.</p>
+        </article>
+      </div>
+      <div class="za-map-panel">
+        <div class="kenya-map-shell">
+          <svg id="kenya-real-map" viewBox="0 0 700 620" role="img" aria-label="Mappa reale dei giri safari in Kenya">
+            <g class="km-grid">
+              <line x1="60" y1="120" x2="640" y2="120"></line>
+              <line x1="60" y1="240" x2="640" y2="240"></line>
+              <line x1="60" y1="360" x2="640" y2="360"></line>
+              <line x1="60" y1="480" x2="640" y2="480"></line>
+              <line x1="160" y1="70" x2="160" y2="560"></line>
+              <line x1="300" y1="70" x2="300" y2="560"></line>
+              <line x1="440" y1="70" x2="440" y2="560"></line>
+              <line x1="580" y1="70" x2="580" y2="560"></line>
+            </g>
+            <path id="km-country" class="km-country"></path>
+            <g id="km-routes"></g>
+            <g id="km-points"></g>
+            <g id="km-labels"></g>
+          </svg>
+        </div>
+        <p class="km-caption" id="km-caption">Passa su un itinerario per evidenziare il tracciato sulla mappa del Kenya.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <span class="ft-logo">KENYA SAFARI FLOW</span>
+        <p class="ft-tagline">Safari e water experience in Kenya dal 2006. Itinerari modulari, guide locali e logistica completa.</p>
+        <span class="ft-cert">
+          <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          Membro ASTOI Confindustria
+        </span>
+      </div>
+      <div class="ft-col"><h5>Safari</h5><ul><li><a href="#" onclick="openSafariModal(0);return false">Tsavo + Taita</a></li><li><a href="#" onclick="openSafariModal(1);return false">Amboseli + Tsavo</a></li><li><a href="#" onclick="openSafariModal(2);return false">Masai Mara + Nakuru</a></li><li><a href="#" onclick="openSafariModal(3);return false">Luxury Bush + Water</a></li><li><a href="#" onclick="openSafariModal(4);return false">Grand Kenya Loop</a></li></ul></div>
+      <div class="ft-col"><h5>Informazioni</h5><ul><li><a href="#" onclick="navigate('esperienze',event)">Chi Siamo</a></li><li><a href="#" onclick="navigate('esperienze',event)">Sostenibilita</a></li><li><a href="#" onclick="navigate('destinazioni',event)">Destinazioni</a></li><li><a href="#" onclick="navigate('recensioni',event)">Recensioni</a></li><li><a href="#">Blog Africa</a></li></ul></div>
+      <div class="ft-col"><h5>Contatti</h5><ul><li><a href="mailto:info@kenyasafariflow.it">info@kenyasafariflow.it</a></li><li><a href="tel:+390212345678">+39 02 1234 5678</a></li><li><a href="#">Via Africa 12, Milano</a></li><li><a href="#" onclick="navigate('contatti',event)">Prenota un Consulto</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">&copy; 2025 Kenya Safari Flow S.r.l. &middot; P.IVA 12345678901 &middot; <a href="#">Privacy</a> &middot; <a href="#">Cookie</a></p>
+      <div class="footer-socials">
+        <a href="#" class="soc" aria-label="Instagram"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="soc" aria-label="Facebook"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="soc" aria-label="YouTube"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46A2.78 2.78 0 001.46 6.42 29 29 0 001 12a29 29 0 00.46 5.58 2.78 2.78 0 001.95 1.96C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 001.95-1.96A29 29 0 0023 12a29 29 0 00-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="soc" aria-label="LinkedIn"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2zM4 6a2 2 0 100-4 2 2 0 000 4z"/></svg></a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ================================================================
+     PAGE: SAFARI
+================================================================ -->
+<div class="page" id="page-safari">
+  <div class="safari-hero">
+    <div>
+      <div class="section-label">I Nostri Safari</div>
+      <h1 class="display-lg">Esperienze che<br><em>restano per sempre</em></h1>
+    </div>
+    <p class="body-lg" style="max-width:320px">5 proposte base da 5 a 14 giorni, combinabili in base al tempo dei turisti. Tutti gli itinerari sono disponibili in classe economy, business e luxury.</p>
+  </div>
+  <div class="safari-grid">
+    <div class="safari-row" onclick="openSafariModal(0)" data-hover="Dettagli">
+      <div class="sr-num">01</div>
+      <div class="sr-info">
+        <p class="sr-tag">Economy Flex</p>
+        <h2 class="sr-title">Tsavo East, Tsavo West e Taita Hills</h2>
+        <div class="sr-meta">
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 5-7 giorni</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Max 6 persone</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg> Classe economy</span>
+        </div>
+      </div>
+      <div class="sr-right"><div class="sr-price">Durata flessibile <span>5-7 giorni</span></div><div class="sr-btn"><span>Scopri</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+    <div class="safari-row" onclick="openSafariModal(1)" data-hover="Dettagli">
+      <div class="sr-num">02</div>
+      <div class="sr-info">
+        <p class="sr-tag">Business Explorer</p>
+        <h2 class="sr-title">Amboseli e Tsavo con estensione acqua</h2>
+        <div class="sr-meta">
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 7-9 giorni</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M1 6s4-2 11-2 11 2 11 2v6s-4 4-11 4-11-4-11-4V6z"/><path d="M12 10a2 2 0 100-4 2 2 0 000 4z"/></svg> Safari + acqua</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Classe business</span>
+        </div>
+      </div>
+      <div class="sr-right"><div class="sr-price">Durata flessibile <span>7-9 giorni</span></div><div class="sr-btn"><span>Scopri</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+    <div class="safari-row" onclick="openSafariModal(2)" data-hover="Dettagli">
+      <div class="sr-num">03</div>
+      <div class="sr-info">
+        <p class="sr-tag">Signature</p>
+        <h2 class="sr-title">Masai Mara e Lago Nakuru</h2>
+        <div class="sr-meta">
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 8-10 giorni</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg> Grande Migrazione</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Classe business</span>
+        </div>
+      </div>
+      <div class="sr-right"><div class="sr-price">Durata flessibile <span>8-10 giorni</span></div><div class="sr-btn"><span>Scopri</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+    <div class="safari-row" onclick="openSafariModal(3)" data-hover="Dettagli">
+      <div class="sr-num">04</div>
+      <div class="sr-info">
+        <p class="sr-tag">Luxury</p>
+        <h2 class="sr-title">Luxury Bush and Water: Mara, Tsavo, Kisite</h2>
+        <div class="sr-meta">
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 10-12 giorni</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M2 22l10-5 10 5V2a1 1 0 00-1-1H3a1 1 0 00-1 1v20z"/></svg> Oceano Indiano</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Classe luxury</span>
+        </div>
+      </div>
+      <div class="sr-right"><div class="sr-price">Durata flessibile <span>10-12 giorni</span></div><div class="sr-btn"><span>Scopri</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+    <div class="safari-row" onclick="openSafariModal(4)" data-hover="Dettagli">
+      <div class="sr-num">05</div>
+      <div class="sr-info">
+        <p class="sr-tag">Tailor Made</p>
+        <h2 class="sr-title">Grand Kenya Loop (tutti i parchi richiesti)</h2>
+        <div class="sr-meta">
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> 12-14 giorni</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg> 6 parchi + acqua</span>
+          <span class="sr-meta-item"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> Classe a scelta</span>
+        </div>
+      </div>
+      <div class="sr-right"><div class="sr-price">Durata flessibile <span>12-14 giorni</span></div><div class="sr-btn"><span>Scopri</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div></div>
+    </div>
+  </div>
+  <footer><div class="footer-grid"><div><span class="ft-logo">KENYA SAFARI FLOW</span><p class="ft-tagline">Safari su misura in Kenya dal 2006.</p></div><div class="ft-col"><h5>Navigazione</h5><ul><li><a href="#" onclick="navigate('home',event)">Home</a></li><li><a href="#" onclick="navigate('esperienze',event)">Esperienze</a></li><li><a href="#" onclick="navigate('destinazioni',event)">Destinazioni</a></li><li><a href="#" onclick="navigate('contatti',event)">Contatti</a></li></ul></div><div class="ft-col"><h5>Contatti</h5><ul><li><a href="mailto:info@kenyasafariflow.it">info@kenyasafariflow.it</a></li><li><a href="tel:+390212345678">+39 02 1234 5678</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2025 Kenya Safari Flow S.r.l.</p></div></footer>
+</div>
+
+<!-- ================================================================
+     PAGE: ESPERIENZE
+================================================================ -->
+<div class="page" id="page-esperienze">
+  <div class="exp-hero">
+    <div class="section-label">Chi Siamo</div>
+    <h1 class="display-xl" style="max-width:800px;margin-top:20px">Non organizziamo<br>viaggi. Creiamo<br><em>memorie eterne</em></h1>
+    <div class="exp-hero-grid">
+      <div class="exp-canvas-wrap">
+        <canvas id="exp-canvas"></canvas>
+        <div class="exp-frame"></div>
+        <div class="exp-award">
+          <div class="awn">5/5</div>
+          <div class="awl">Tripadvisor<br>Excellence</div>
+        </div>
+      </div>
+      <div>
+        <p class="body-lg" style="margin-bottom:20px">Dal 2006, Kenya Safari Flow costruisce itinerari su misura in Kenya per coppie, famiglie e piccoli gruppi. I programmi uniscono grandi parchi e gite in acqua in base ai giorni disponibili.</p>
+        <p class="body-lg">Le nostre guide locali coordinano logistica, timing dei game drive e trasferimenti tra i parchi per offrire un viaggio fluido nelle classi economy, business o luxury.</p>
+        <div class="exp-stat-grid">
+          <div class="exp-stat"><span class="esn" data-count="18">18</span><span class="esl">Anni di Esperienza</span></div>
+          <div class="exp-stat"><span class="esn">3.400+</span><span class="esl">Ospiti Felici</span></div>
+          <div class="exp-stat"><span class="esn" data-count="12">12</span><span class="esl">Rotte Esclusive</span></div>
+          <div class="exp-stat"><span class="esn">97%</span><span class="esl">Soddisfazione</span></div>
+        </div>
+        <div style="margin-top:32px">
+          <a href="#" class="btn-fill" onclick="navigate('contatti',event)">
+            <span>Prenota una Consulenza</span>
+            <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="features-section">
+    <div class="section-label">Perche Noi</div>
+    <h2 class="display-md" style="margin-top:10px;max-width:500px">Ogni dettaglio, curato con <em>passione</em></h2>
+    <div class="feat-grid">
+      <div class="feat-card" onclick="openFeatModal(0)" data-hover="Scopri"><div class="feat-idx">01</div><div class="feat-icon-wrap"><svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><h3 class="feat-title">Itinerari Modulari</h3><p class="feat-desc">Combinazioni da 5 a 14 giorni su Tsavo, Amboseli, Mara, Nakuru e Taita Hills.</p><span class="feat-more">Approfondisci <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="feat-card" onclick="openFeatModal(1)" data-hover="Scopri"><div class="feat-idx">02</div><div class="feat-icon-wrap"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h3 class="feat-title">Classi Alloggio</h3><p class="feat-desc">Ogni proposta e vendibile in versione economy, business o luxury.</p><span class="feat-more">Approfondisci <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="feat-card" onclick="openFeatModal(2)" data-hover="Scopri"><div class="feat-idx">03</div><div class="feat-icon-wrap"><svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg></div><h3 class="feat-title">Guide Locali Certificate</h3><p class="feat-desc">Driver-guide specializzati sui corridoi Tsavo, Amboseli, Mara e Rift Valley.</p><span class="feat-more">Approfondisci <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="feat-card" onclick="openFeatModal(3)" data-hover="Scopri"><div class="feat-idx">04</div><div class="feat-icon-wrap"><svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg></div><h3 class="feat-title">Safari + Gite in Acqua</h3><p class="feat-desc">Inseriamo uscite in barca e snorkeling in base al profilo cliente.</p><span class="feat-more">Approfondisci <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="feat-card" onclick="openFeatModal(4)" data-hover="Scopri"><div class="feat-idx">05</div><div class="feat-icon-wrap"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg></div><h3 class="feat-title">Turismo Responsabile</h3><p class="feat-desc">Programmi costruiti su fonti ufficiali e pratiche che rispettano habitat e fauna.</p><span class="feat-more">Approfondisci <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+      <div class="feat-card" onclick="openFeatModal(5)" data-hover="Scopri"><div class="feat-idx">06</div><div class="feat-icon-wrap"><svg class="icon icon-md" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 4H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-3"/><path d="M8 11h8M8 15h8M8 19h5"/></svg></div><h3 class="feat-title">Dettagli Trasparenti</h3><p class="feat-desc">Inclusioni, esclusioni e opzioni indicate in modo chiaro prima della prenotazione.</p><span class="feat-more">Approfondisci <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div>
+    </div>
+  </div>
+  <footer><div class="footer-grid"><div><span class="ft-logo">KENYA SAFARI FLOW</span><p class="ft-tagline">Safari su misura in Kenya dal 2006.</p></div><div class="ft-col"><h5>Navigazione</h5><ul><li><a href="#" onclick="navigate('home',event)">Home</a></li><li><a href="#" onclick="navigate('safari',event)">Safari</a></li><li><a href="#" onclick="navigate('destinazioni',event)">Destinazioni</a></li><li><a href="#" onclick="navigate('contatti',event)">Contatti</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2025 Kenya Safari Flow S.r.l.</p></div></footer>
+</div>
+
+<!-- ================================================================
+     PAGE: DESTINAZIONI
+================================================================ -->
+<div class="page" id="page-destinazioni">
+  <div class="dest-hero">
+    <div class="section-label">Destinazioni</div>
+    <h1 class="display-xl" style="margin-top:20px;max-width:700px">I grandi parchi<br><em>del Kenya</em><br>su misura</h1>
+    <p class="body-lg" style="max-width:420px;margin-top:28px">Tsavo Ovest/Est, Amboseli, Taita Hills, Masai Mara e Lago Nakuru: una base completa per safari combinabili con estensioni in acqua.</p>
+  </div>
+  <div class="dest-grid">
+    <div class="dest-card" data-hover="Esplora"><div class="dest-card-num">01</div><div class="dest-card-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Elephant_running.jpg/1920px-Elephant_running.jpg" alt="Tsavo East" referrerpolicy="no-referrer"></div><div class="dest-card-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/><path d="M2 12h20"/></svg></div><p class="dest-card-label">Parco Nazionale</p><h2 class="dest-card-name">Tsavo East</h2><p class="dest-card-desc">Tsavo East e tra i parchi piu iconici del Kenya. Secondo KWS ospita il Yatta Plateau, colata lavica lunga circa 300 km, e grandi mandrie di elefanti rossi lungo il fiume Galana.</p><div class="dest-card-tags"><span class="dest-tag">13.747 km2</span><span class="dest-tag">Yatta Plateau</span><span class="dest-tag">Galana River</span><span class="dest-tag">Elefanti rossi</span></div></div>
+    <div class="dest-card" data-hover="Esplora"><div class="dest-card-num">02</div><div class="dest-card-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Tsavo-West-Mzima-Springs-Kenia-136.jpg/1920px-Tsavo-West-Mzima-Springs-Kenia-136.jpg" alt="Tsavo West" referrerpolicy="no-referrer"></div><div class="dest-card-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M3 17l5-10 4 8 3-5 4 7"/></svg></div><p class="dest-card-label">Parco Nazionale</p><h2 class="dest-card-name">Tsavo West</h2><p class="dest-card-desc">KWS descrive Tsavo West come "Land of Lava, Springs, Man-Eaters and Magical Sunsets". Qui trovi Mzima Springs, Ngulia Rhino Sanctuary e Lago Jipe, utile per birdwatching e attivita acquatiche leggere.</p><div class="dest-card-tags"><span class="dest-tag">7.065 km2</span><span class="dest-tag">Mzima Springs</span><span class="dest-tag">Ngulia Rhino</span><span class="dest-tag">Lago Jipe</span></div></div>
+    <div class="dest-card" data-hover="Esplora"><div class="dest-card-num">03</div><div class="dest-card-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg" alt="Amboseli" referrerpolicy="no-referrer"></div><div class="dest-card-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3"/></svg></div><p class="dest-card-label">Parco Nazionale</p><h2 class="dest-card-name">Amboseli</h2><p class="dest-card-desc">Amboseli e il "Home of the African Elephant" per KWS: grandi branchi, zone umide permanenti e vista sul Kilimangiaro. Oltre 400 specie di uccelli lo rendono perfetto per safari fotografici e naturalistici.</p><div class="dest-card-tags"><span class="dest-tag">Elefanti</span><span class="dest-tag">Kilimangiaro</span><span class="dest-tag">400+ bird species</span><span class="dest-tag">Swamps</span></div></div>
+    <div class="dest-card" data-hover="Esplora"><div class="dest-card-num">04</div><div class="dest-card-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Loxodonta_africana_individual_in_the_evening_south_of_Taita_Hills_Game_Lodge_within_the_Taita_Hills_Wildlife_Sanctuary_in_Kenya.jpg/1920px-Loxodonta_africana_individual_in_the_evening_south_of_Taita_Hills_Game_Lodge_within_the_Taita_Hills_Wildlife_Sanctuary_in_Kenya.jpg" alt="Taita Hills" referrerpolicy="no-referrer"></div><div class="dest-card-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div><p class="dest-card-label">Sanctuary Privata</p><h2 class="dest-card-name">Taita Hills</h2><p class="dest-card-desc">Taita Hills Wildlife Sanctuary copre circa 28.000 acri e funziona come corridoio faunistico tra Tsavo East e Tsavo West. Sono registrate oltre 50 specie di grandi mammiferi e circa 300 specie di uccelli.</p><div class="dest-card-tags"><span class="dest-tag">28.000 acri</span><span class="dest-tag">Wildlife corridor</span><span class="dest-tag">50+ mammiferi</span><span class="dest-tag">300+ uccelli</span></div></div>
+    <div class="dest-card" data-hover="Esplora"><div class="dest-card-num">05</div><div class="dest-card-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Sunset_in_the_Maasai_Mara_%2814003406221%29.jpg/1920px-Sunset_in_the_Maasai_Mara_%2814003406221%29.jpg" alt="Masai Mara" referrerpolicy="no-referrer"></div><div class="dest-card-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div><p class="dest-card-label">Riserva Nazionale</p><h2 class="dest-card-name">Masai Mara</h2><p class="dest-card-desc">Masai Mara copre circa 1.510 km2 ed e la sezione nord dell'ecosistema della Mara. Tra luglio e ottobre ospita la Grande Migrazione con attraversamenti del fiume Mara tra agosto e settembre.</p><div class="dest-card-tags"><span class="dest-tag">1.510 km2</span><span class="dest-tag">Grande Migrazione</span><span class="dest-tag">Mara River</span><span class="dest-tag">Big Five</span></div></div>
+    <div class="dest-card" data-hover="Esplora"><div class="dest-card-num">06</div><div class="dest-card-photo"><img loading="lazy" decoding="async" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Lake_Nakuru_National_Park_02_-_Lesser_Flamingo_%28Phoeniconaias_minor%29.jpg/1920px-Lake_Nakuru_National_Park_02_-_Lesser_Flamingo_%28Phoeniconaias_minor%29.jpg" alt="Lago Nakuru" referrerpolicy="no-referrer"></div><div class="dest-card-icon"><svg class="icon icon-md" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><p class="dest-card-label">Parco Nazionale</p><h2 class="dest-card-name">Lago Nakuru</h2><p class="dest-card-desc">A circa 156 km da Nairobi, Lago Nakuru National Park e un santuario importante per rinoceronte nero e bianco. KWS segnala circa 450 specie di uccelli; il sistema lacustre del Rift e sito UNESCO.</p><div class="dest-card-tags"><span class="dest-tag">Rhino sanctuary</span><span class="dest-tag">450 bird species</span><span class="dest-tag">Rift Valley</span><span class="dest-tag">UNESCO</span></div></div>
+  </div>
+  <footer><div class="footer-grid"><div><span class="ft-logo">KENYA SAFARI FLOW</span><p class="ft-tagline">Safari su misura in Kenya dal 2006.</p></div><div class="ft-col"><h5>Navigazione</h5><ul><li><a href="#" onclick="navigate('home',event)">Home</a></li><li><a href="#" onclick="navigate('safari',event)">Safari</a></li><li><a href="#" onclick="navigate('esperienze',event)">Esperienze</a></li><li><a href="#" onclick="navigate('contatti',event)">Contatti</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2025 Kenya Safari Flow S.r.l.</p></div></footer>
+</div>
+
+<!-- ================================================================
+     PAGE: RECENSIONI
+================================================================ -->
+<div class="page" id="page-recensioni">
+  <div class="rec-hero">
+    <div class="section-label">Testimonianze</div>
+    <div class="rec-hero-inner">
+      <h1 class="display-lg" style="max-width:560px">Le parole di chi ha<br><em>vissuto il sogno</em></h1>
+      <div class="rec-score">
+        <span class="big">4.97</span>
+        <div class="stars">5/5</div>
+        <div class="cnt">su 3.412 recensioni verificate</div>
+      </div>
+    </div>
+  </div>
+  <div class="rec-grid">
+    <article class="rec-card"><div class="rec-safari-tag">Tsavo East + West</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">Itinerario ben costruito per una settimana: Tsavo Est e Ovest con tempi giusti e guida eccellente.</blockquote><div class="rec-author"><div class="rec-av">MR</div><div><p class="rec-name">Marco Rossi</p><p class="rec-from">Milano, Italia - Giugno 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Amboseli Business</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">Vedere gli elefanti con il Kilimangiaro sullo sfondo e stato il momento piu forte del viaggio.</blockquote><div class="rec-author"><div class="rec-av">SF</div><div><p class="rec-name">Sophie Fournier</p><p class="rec-from">Parigi, Francia - Aprile 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Masai Mara Signature</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">Ottima combinazione Mara + Nakuru. Avvistamenti continui e lodge perfetti.</blockquote><div class="rec-author"><div class="rec-av">LB</div><div><p class="rec-name">Luca Bianchi</p><p class="rec-from">Roma, Italia - Agosto 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Taita Hills</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">La parte Taita Hills e stata una sorpresa: meno traffico e tantissimi avvistamenti ravvicinati.</blockquote><div class="rec-author"><div class="rec-av">AK</div><div><p class="rec-name">Anna Kowalski</p><p class="rec-from">Varsavia, Polonia - Settembre 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Lago Nakuru</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">Nakuru e perfetto per birdwatching e rinoceronti. Programma bilanciato e mai troppo pesante.</blockquote><div class="rec-author"><div class="rec-av">TM</div><div><p class="rec-name">Thomas Muller</p><p class="rec-from">Monaco, Germania - Luglio 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Grand Kenya Loop</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">In 13 giorni abbiamo fatto tutti i parchi richiesti con logistica impeccabile e ritmi sostenibili.</blockquote><div class="rec-author"><div class="rec-av">JS</div><div><p class="rec-name">James Stewart</p><p class="rec-from">Londra, UK - Febbraio 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Luxury Bush + Water</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">Safari e giornata in acqua a Kisite: combinazione perfetta per viaggio di nozze.</blockquote><div class="rec-author"><div class="rec-av">YK</div><div><p class="rec-name">Yuki &amp; Kenji Tanaka</p><p class="rec-from">Tokyo, Giappone - Marzo 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Photo Friendly</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">La guida sapeva come posizionare il veicolo per luce e sfondo. Portfolio pieno di scatti utili.</blockquote><div class="rec-author"><div class="rec-av">PD</div><div><p class="rec-name">Pierre Dubois</p><p class="rec-from">Lione, Francia - Ottobre 2025</p></div></div></article>
+    <article class="rec-card"><div class="rec-safari-tag">Family Combo</div><div class="rec-qm">"</div><div class="rec-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><blockquote class="rec-text">Con tre figli adolescenti serviva un piano flessibile: hanno gestito ritmi e soste in modo perfetto.</blockquote><div class="rec-author"><div class="rec-av">CP</div><div><p class="rec-name">Carla Pires</p><p class="rec-from">Lisbona, Portogallo - Agosto 2025</p></div></div></article>
+  </div>
+  <footer><div class="footer-grid"><div><span class="ft-logo">KENYA SAFARI FLOW</span><p class="ft-tagline">Safari su misura in Kenya dal 2006.</p></div><div class="ft-col"><h5>Navigazione</h5><ul><li><a href="#" onclick="navigate('home',event)">Home</a></li><li><a href="#" onclick="navigate('safari',event)">Safari</a></li><li><a href="#" onclick="navigate('esperienze',event)">Esperienze</a></li><li><a href="#" onclick="navigate('contatti',event)">Contatti</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2025 Kenya Safari Flow S.r.l.</p></div></footer>
+</div>
+
+<!-- ================================================================
+     PAGE: CONTATTI
+================================================================ -->
+<div class="page" id="page-contatti">
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <div class="section-label">Contattaci</div>
+      <h1 class="display-lg" style="margin-bottom:24px">Il tuo itinerario<br><em>Kenya su misura</em><br>inizia qui</h1>
+      <p class="body-lg" style="margin-bottom:40px">Rispondiamo entro 24 ore con una proposta coerente per giorni disponibili, classe alloggio e combinazione safari + acqua.</p>
+      <div class="contact-list">
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 014.47 12 19.79 19.79 0 011.48 3.46 2 2 0 013.46 1.27h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7.91 8.7a16 16 0 006.29 6.29l.82-.82a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div>
+          <div><p class="contact-item-label">Telefono</p><p class="contact-item-val">+39 02 1234 5678</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><p class="contact-item-label">Email</p><p class="contact-item-val">info@kenyasafariflow.it</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><p class="contact-item-label">Ufficio Milano</p><p class="contact-item-val">Via Africa 12, 20121 Milano</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-item-icon"><svg class="icon icon-sm" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg></div>
+          <div><p class="contact-item-label">Orari</p><p class="contact-item-val">Lun-Ven 9:00-18:00</p></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="contact-form">
+        <h3 class="display-md" style="margin-bottom:32px">Scrivi al nostro team</h3>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="f-nome">Nome</label><input class="form-input" id="f-nome" type="text" placeholder="Il tuo nome" autocomplete="given-name"></div>
+          <div class="form-group"><label class="form-label" for="f-cognome">Cognome</label><input class="form-input" id="f-cognome" type="text" placeholder="Il tuo cognome" autocomplete="family-name"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="f-email">Email</label><input class="form-input" id="f-email" type="email" placeholder="la.tua@email.it" autocomplete="email"></div>
+        <div class="form-group"><label class="form-label" for="f-safari">Safari di interesse</label>
+          <div class="form-select-wrap">
+            <select class="form-input" id="f-safari">
+              <option value="">Seleziona un safari...</option>
+              <option>Tsavo East, Tsavo West e Taita Hills (Economy)</option>
+              <option>Amboseli e Tsavo con estensione acqua (Business)</option>
+              <option>Masai Mara e Lago Nakuru (Signature)</option>
+              <option>Luxury Bush and Water: Mara, Tsavo, Kisite</option>
+              <option>Grand Kenya Loop (12-14 giorni)</option>
+              <option>Safari personalizzato</option>
+            </select>
+            <svg class="icon icon-sm form-select-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M6 9l6 6 6-6"/></svg>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label" for="f-persone">N. Persone</label><input class="form-input" id="f-persone" type="number" min="1" max="20" placeholder="2"></div>
+          <div class="form-group"><label class="form-label" for="f-data">Data di partenza</label><input class="form-input" id="f-data" type="month"></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="f-msg">Messaggio</label><textarea class="form-input" id="f-msg" placeholder="Indicaci giorni disponibili, preferenze e classe alloggio desiderata..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()"><span>Invia la Richiesta</span></button>
+      </div>
+    </div>
+  </div>
+  <footer><div class="footer-grid"><div><span class="ft-logo">KENYA SAFARI FLOW</span><p class="ft-tagline">Safari su misura in Kenya dal 2006.</p></div><div class="ft-col"><h5>Navigazione</h5><ul><li><a href="#" onclick="navigate('home',event)">Home</a></li><li><a href="#" onclick="navigate('safari',event)">Safari</a></li><li><a href="#" onclick="navigate('esperienze',event)">Esperienze</a></li><li><a href="#" onclick="navigate('recensioni',event)">Recensioni</a></li></ul></div></div><div class="footer-bottom"><p class="footer-copy">&copy; 2025 Kenya Safari Flow S.r.l.</p></div></footer>
+</div>
+
+<!-- ================================================================
+     SAFARI MODAL
+================================================================ -->
+<div class="modal" id="safari-modal" role="dialog" aria-modal="true" aria-label="Dettagli safari">
+  <button class="modal-close" onclick="closeModal()" aria-label="Chiudi">
+    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="modal-hero">
+    <img class="modal-hero-img" id="m-hero-img" alt="Immagine destinazione safari" loading="lazy" decoding="async" referrerpolicy="no-referrer">
+    <canvas class="modal-hero-canvas" id="modal-canvas" style="display:none"></canvas>
+    <div class="modal-hero-overlay"></div>
+    <div class="modal-hero-content">
+      <p class="modal-tag" id="m-tag"></p>
+      <h2 class="modal-title" id="m-title"></h2>
+    </div>
+  </div>
+  <div class="modal-body">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:24px">
+      <div class="modal-price" id="m-price">Durata personalizzabile</div>
+      <a href="#" class="btn-outline-gold" onclick="navigate('contatti',event);closeModal()"><span>Prenota</span><svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="modal-quickfacts" id="m-facts"></div>
+    <div class="modal-section">
+      <h4>Descrizione</h4>
+      <p id="m-desc"></p>
+    </div>
+    <div class="modal-section">
+      <h4>Itinerario</h4>
+      <div class="itinerary-list" id="m-itin"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div class="modal-section">
+        <h4>Incluso</h4>
+        <div class="check-list" id="m-inc"></div>
+      </div>
+      <div class="modal-section">
+        <h4>Non Incluso</h4>
+        <div class="check-list" id="m-exc"></div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-cta">
+    <div>
+      <div class="modal-price" id="m-price-2">Classe e durata su richiesta</div>
+      <p style="font-size:.72rem;color:var(--c-muted);margin-top:4px">Richiedi itinerario personalizzato</p>
+    </div>
+    <a href="#" class="btn-fill" onclick="navigate('contatti',event);closeModal()">
+      <span>Prenota Ora</span>
+      <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</div>
+
+<!-- ================================================================
+     FEATURE POPUP
+================================================================ -->
+<div class="feat-popup" id="feat-popup" role="dialog" aria-modal="true">
+  <button class="feat-popup-close" onclick="closeFeatModal()" aria-label="Chiudi">
+    <svg class="icon icon-sm" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>
+  </button>
+  <div class="feat-popup-icon" id="fp-icon"></div>
+  <h3 class="feat-popup-title" id="fp-title"></h3>
+  <div class="feat-popup-body" id="fp-body"></div>
+  <div class="feat-popup-points" id="fp-points"></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script>
+gsap.registerPlugin(ScrollTrigger);
+
+/* ================================================================
+   DATA
+================================================================ */
+const SAFARIS = [
+  {
+    tag:'Economy Flex - 5-7 Giorni',
+    title:'Tsavo East, Tsavo West e Taita Hills',
+    note:'Durata flessibile: 5-7 giorni',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Elephant_running.jpg/1920px-Elephant_running.jpg',
+    color1:'#0A1E12',color2:'#061008',
+    facts:[
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',val:'5-7 Giorni',lbl:'Durata'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>',val:'Max 6',lbl:'Persone'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',val:'Economy',lbl:'Classe'}
+    ],
+    desc:'Circuito ideale per chi vuole ottimizzare tempi e spostamenti. Tsavo East offre il Yatta Plateau (circa 300 km) e i celebri elefanti rossi; Tsavo West aggiunge Mzima Springs e paesaggi vulcanici. Taita Hills completa il percorso come corridoio faunistico tra i due Tsavo.',
+    itin:[
+      {g:'Giorno 1',t:'Nairobi - Tsavo East',d:'Trasferimento verso Tsavo East e primo game drive pomeridiano.'},
+      {g:'Giorno 2',t:'Tsavo East',d:'Safari full day tra Galana, Aruba Dam e Yatta Plateau.'},
+      {g:'Giorno 3',t:'Tsavo West',d:'Spostamento interno e visita area Mzima Springs.'},
+      {g:'Giorno 4',t:'Taita Hills',d:'Safari serale in sanctuary privato.'},
+      {g:'Giorno 5-7',t:'Moduli extra',d:'Notti aggiuntive in base ai giorni disponibili del cliente.'}
+    ],
+    inc:['Trasferimenti via terra','Pensione completa durante il safari','Ingressi ai parchi','Driver-guide locale','Acqua a bordo'],
+    exc:['Volo internazionale','Bevande extra','Mance','Attivita opzionali']
+  },
+  {
+    tag:'Business Explorer - 7-9 Giorni',
+    title:'Amboseli e Tsavo con estensione acqua',
+    note:'Durata flessibile: 7-9 giorni',
+    img:'https://upload.wikimedia.org/wikipedia/commons/f/fa/Elephants_at_Amboseli_national_park_against_Mount_Kilimanjaro.jpg',
+    color1:'#1A1004',color2:'#0E0802',
+    facts:[
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',val:'7-9 Giorni',lbl:'Durata'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M1 6s4-2 11-2 11 2 11 2v6s-4 4-11 4-11-4-11-4V6z"/></svg>',val:'Safari+Acqua',lbl:'Format'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',val:'Business',lbl:'Classe'}
+    ],
+    desc:'Amboseli e una base eccellente per elefanti e fotografia con sfondo Kilimangiaro. Il percorso continua in Tsavo West e Tsavo East e inserisce una componente acqua (Lago Jipe su disponibilita o estensione costiera a Kisite).',
+    itin:[
+      {g:'Giorno 1',t:'Arrivo e briefing',d:'Accoglienza a Nairobi e partenza verso Amboseli.'},
+      {g:'Giorno 2-3',t:'Amboseli',d:'Game drive tra wetlands e pianure.'},
+      {g:'Giorno 4-5',t:'Tsavo West',d:'Lava fields, springs e safari in area rinoceronte.'},
+      {g:'Giorno 6',t:'Tsavo East',d:'Safari in area Galana con rientro su Voi.'},
+      {g:'Giorno 7-9',t:'Modulo acqua',d:'Estensione acqua in base al profilo cliente.'}
+    ],
+    inc:['Lodge classe business','Trasferimenti privati condivisi','Pasti durante il safari','Ingressi parchi','Supporto in italiano'],
+    exc:['Voli internazionali','Attivita marine premium','Spese personali','Mance']
+  },
+  {
+    tag:'Signature - 8-10 Giorni',
+    title:'Masai Mara e Lago Nakuru',
+    note:'Durata flessibile: 8-10 giorni',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/73/Sunset_in_the_Maasai_Mara_%2814003406221%29.jpg/1920px-Sunset_in_the_Maasai_Mara_%2814003406221%29.jpg',
+    color1:'#0A1520',color2:'#060D14',
+    facts:[
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',val:'8-10 Giorni',lbl:'Durata'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>',val:'Mara+Nakuru',lbl:'Parchi'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>',val:'Max 6',lbl:'Persone'}
+    ],
+    desc:'Masai Mara (1.510 km2) e la scelta principale per la Grande Migrazione, con picco attraversamenti tra agosto e settembre. Lago Nakuru aggiunge rinoceronti neri e bianchi in uno dei santuari piu importanti del Kenya.',
+    itin:[
+      {g:'Giorno 1',t:'Nairobi - Mara',d:'Trasferimento nella riserva e primo game drive.'},
+      {g:'Giorno 2-4',t:'Masai Mara',d:'Safari full day e sessioni alba/tramonto.'},
+      {g:'Giorno 5',t:'Mara - Nakuru',d:'Trasferimento via Rift Valley con stop panoramici.'},
+      {g:'Giorno 6-7',t:'Lago Nakuru NP',d:'Rinoceronti, avifauna lacustre e viewpoint principali.'},
+      {g:'Giorno 8-10',t:'Estensione modulare',d:'Rientro o notti extra in base al calendario cliente.'}
+    ],
+    inc:['Lodge business/superior','Game drive dedicati','Ingressi ai parchi','Pasti da programma','Accompagnamento locale'],
+    exc:['Volo internazionale','Balloon safari (opzionale)','Mance','Extra personali']
+  },
+  {
+    tag:'Luxury - 10-12 Giorni',
+    title:'Luxury Bush and Water: Mara, Tsavo, Kisite',
+    note:'Durata flessibile: 10-12 giorni',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Kisite_Mpunguti_National_Park_%26_Reserve_%2824852129677%29.jpg/1920px-Kisite_Mpunguti_National_Park_%26_Reserve_%2824852129677%29.jpg',
+    color1:'#08141E',color2:'#04080E',
+    facts:[
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',val:'10-12 Giorni',lbl:'Durata'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M2 22l10-5 10 5V2a1 1 0 00-1-1H3a1 1 0 00-1 1v20z"/></svg>',val:'Bush+Water',lbl:'Format'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',val:'Luxury',lbl:'Classe'}
+    ],
+    desc:'Programma premium che combina Mara e Tsavo con giornata marina a Kisite Mpunguti, area KWS nota per snorkeling, boat safari e avvistamento delfini.',
+    itin:[
+      {g:'Giorno 1-3',t:'Masai Mara',d:'Lodge luxury e game drive nelle aree centrali.'},
+      {g:'Giorno 4-6',t:'Tsavo West/Est',d:'Transfer in area Tsavo con safari dedicati.'},
+      {g:'Giorno 7',t:'Shimoni',d:'Spostamento costa sud e briefing giornata marina.'},
+      {g:'Giorno 8',t:'Kisite Marine Park',d:'Uscita in barca con snorkeling (meteo permettendo).'},
+      {g:'Giorno 9-12',t:'Relax o estensione',d:'Notti extra costa o rientro.'}
+    ],
+    inc:['Alloggi luxury','Trasferimenti interni organizzati','Ingressi parchi','Giornata marina base','Assistenza premium'],
+    exc:['Voli internazionali','Immersioni avanzate','Mance','Spese personali']
+  },
+  {
+    tag:'Tailor Made - 12-14 Giorni',
+    title:'Grand Kenya Loop (tutti i parchi richiesti)',
+    note:'Durata flessibile: 12-14 giorni',
+    img:'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Lake_Nakuru_National_Park_02_-_Lesser_Flamingo_%28Phoeniconaias_minor%29.jpg/1920px-Lake_Nakuru_National_Park_02_-_Lesser_Flamingo_%28Phoeniconaias_minor%29.jpg',
+    color1:'#0E1A10',color2:'#060E08',
+    facts:[
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',val:'12-14 Giorni',lbl:'Durata'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>',val:'6 Parchi',lbl:'Copertura'},
+      {icon:'<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8z"/></svg>',val:'3 Classi',lbl:'Alloggio'}
+    ],
+    desc:'Itinerario completo con Tsavo East, Tsavo West, Amboseli, Taita Hills, Masai Mara e Lago Nakuru. Scalette adattabili per giorni disponibili e livello comfort richiesto: economy, business o luxury.',
+    itin:[
+      {g:'Giorno 1-2',t:'Tsavo East',d:'Game drive iniziali e acclimatazione safari.'},
+      {g:'Giorno 3-4',t:'Tsavo West',d:'Lava fields, springs e safari in area rinoceronte.'},
+      {g:'Giorno 5',t:'Taita Hills',d:'Passaggio nel sanctuary come corridoio faunistico.'},
+      {g:'Giorno 6-7',t:'Amboseli',d:'Elefanti, wetlands e paesaggi con vista Kilimangiaro.'},
+      {g:'Giorno 8-10',t:'Masai Mara',d:'Sessioni safari estese e osservazione predatori.'},
+      {g:'Giorno 11-12',t:'Lago Nakuru',d:'Rinoceronti, birdwatching e rientro verso Nairobi.'},
+      {g:'Giorno 13-14',t:'Modulo acqua opzionale',d:'Extra days con barca/snorkeling in base alla richiesta.'}
+    ],
+    inc:['Pianificazione su misura','Scelta classe alloggi','Trasferimenti coordinati','Ingressi parchi','Supporto in loco'],
+    exc:['Volo internazionale','Attivita opzionali premium','Mance','Extra personali']
+  }
+];
+
+const FEATS = [
+  {
+    icon:'<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+    title:'Itinerari Modulari',
+    body:'<p>Ogni viaggio nasce da una matrice di tratte gia testate: Tsavo, Amboseli, Mara e Rift Valley. Da questa base costruiamo programmi da 5 a 14 giorni in base ai tempi reali del turista.</p><p>La struttura modulare consente di aggiungere o togliere blocchi safari e acqua senza rifare tutta la proposta da zero.</p>',
+    points:['Programmi 5-14 giorni','Combinazioni rapide tra parchi','Template operativi pronti','Riduzione tempi di vendita']
+  },
+  {
+    icon:'<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    title:'Classi Alloggio',
+    body:'<p>Gli stessi itinerari possono essere venduti in classe economy, business o luxury. Cambiano standard lodge, livello transfer e servizi inclusi, mentre la logica del percorso resta coerente.</p><p>Questo approccio semplifica il confronto comfort/servizi con il cliente finale.</p>',
+    points:['Economy / Business / Luxury','Stesso routing, comfort diverso','Preventivi comparabili','Up-sell immediato']
+  },
+  {
+    icon:'<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+    title:'Guide Locali Certificate',
+    body:'<p>Lavoriamo con driver-guide locali abituati ai corridoi Tsavo-Amboseli-Mara e alle dinamiche stagionali della fauna.</p><p>Ogni partenza include briefing operativo e revisione logistica per ridurre tempi morti e spostamenti inutili.</p>',
+    points:['Guide esperte multi-parco','Briefing pre-partenza','Supporto operativo in italiano','Gestione emergenze in loco']
+  },
+  {
+    icon:'<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>',
+    title:'Safari + Gite in Acqua',
+    body:'<p>Integrare acqua e safari aumenta la varieta del viaggio: Lago Jipe, tratti attorno a Mzima Springs o estensione costa a Kisite Mpunguti.</p><p>Kisite e raggiungibile solo in barca e offre snorkeling, boat safari e avvistamento delfini in area protetta KWS.</p>',
+    points:['Modulo acqua opzionale','Kisite: snorkeling e boat safari','Lago Jipe birdwatching','Perfetto per honeymoon/family']
+  },
+  {
+    icon:'<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+    title:'Turismo Responsabile',
+    body:'<p>Definiamo gli itinerari usando fonti ufficiali KWS e dati aggiornati su habitat, fauna e stagionalita. Per Lago Nakuru consideriamo anche il valore UNESCO del Kenya Lake System.</p><p>Applichiamo scelte operative concrete: gruppi contenuti, tempi di osservazione rispettosi e partner locali qualificati.</p>',
+    points:['Fonti ufficiali KWS e UNESCO','Scelte operative rispettose della fauna','Partner locali qualificati','Tutela concreta degli habitat']
+  },
+  {
+    icon:'<svg class="icon icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 4H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-3"/><path d="M8 11h8M8 15h8M8 19h5"/></svg>',
+    title:'Dettagli Trasparenti',
+    body:'<p>Ogni proposta indica in modo chiaro cosa e incluso, cosa resta escluso e quali opzioni sono disponibili.</p><p>Questo permette al cliente di confrontare facilmente durata, categoria alloggio ed eventuali estensioni in acqua.</p>',
+    points:['Inclusioni ed esclusioni esplicite','Confronto semplice tra le varianti','Opzioni acqua indicate in chiaro','Risposta rapida del team']
+  }
+];
+
+/* ================================================================
+   HERO VIDEO STATE
+=============================================================== */
+const heroVideo=document.getElementById('hero-video');
+if(heroVideo){
+  heroVideo.addEventListener('canplay',()=>{
+    document.body.classList.add('hero-video-ready');
+  },{once:true});
+  heroVideo.addEventListener('error',()=>{
+    heroVideo.style.display='none';
+  },{once:true});
+  heroVideo.play().catch(()=>{});
+}
+
+/* ================================================================
+   KENYA REAL MAP (geo routes)
+=============================================================== */
+function initKenyaAtlasMap(){
+  const map=document.getElementById('kenya-real-map');
+  if(!map)return;
+  const countryPath=document.getElementById('km-country');
+  const routesLayer=document.getElementById('km-routes');
+  const pointsLayer=document.getElementById('km-points');
+  const labelsLayer=document.getElementById('km-labels');
+  const caption=document.getElementById('km-caption');
+  const cards=[...document.querySelectorAll('.za-list .zone-card[data-route-id]')];
+
+  const kenyaRing=[
+    [40.993,-0.85829],[41.58513,-1.68325],[40.88477,-2.08255],[40.63785,-2.49979],[40.26304,-2.57309],[40.12119,-3.27768],[39.80006,-3.68116],[39.60489,-4.34653],[39.20222,-4.67677],[37.7669,-3.67712],[37.69869,-3.09699],[34.07262,-1.05982],[33.903711,-0.95],[33.893569,0.109814],[34.18,0.515],[34.6721,1.17694],[35.03599,1.90584],[34.59607,3.05374],[34.47913,3.5556],[34.005,4.249885],[34.620196,4.847123],[35.298007,5.506],[35.817448,5.338232],[35.817448,4.776966],[36.159079,4.447864],[36.855093,4.447864],[38.120915,3.598605],[38.43697,3.58851],[38.67114,3.61607],[38.89251,3.50074],[39.559384,3.42206],[39.85494,3.83879],[40.76848,4.25702],[41.1718,3.91909],[41.855083,3.918912],[40.98105,2.78452],[40.993,-0.85829]
+  ];
+  const points={
+    nairobi:[-1.286389,36.817223],
+    tsavoEast:[-2.781,38.771],
+    tsavoWest:[-3.322,38.143],
+    taita:[-3.390,38.335],
+    amboseli:[-2.648,37.253],
+    mara:[-1.493,35.143],
+    nakuru:[-0.366,36.080],
+    naivasha:[-0.716,36.433],
+    hellsGate:[-0.889,36.307],
+    samburu:[0.620,37.534],
+    olPejeta:[0.018,36.959],
+    meru:[0.257,38.172],
+    diani:[-4.283,39.594],
+    watamu:[-3.353,40.016],
+    kisite:[-4.709,39.370]
+  };
+  const routes=[
+    {id:'rift-classic',name:'Rift Classic',color:'#9CC6E7',desc:'Nairobi - Naivasha - Hell\'s Gate - Nakuru - Masai Mara: loop classico richiesto per Big Five e Rift Valley.',stops:['nairobi','naivasha','hellsGate','nakuru','mara']},
+    {id:'tsavo-classic',name:'Tsavo Classic',color:'#EBC27F',desc:'Nairobi - Tsavo West - Taita - Tsavo East: circuito sud-est completo.',stops:['nairobi','tsavoWest','taita','tsavoEast']},
+    {id:'amboseli-tsavo',name:'Amboseli + Tsavo',color:'#BFD58A',desc:'Nairobi - Amboseli - Tsavo West - Tsavo East con focus elefanti e Kilimanjaro.',stops:['nairobi','amboseli','tsavoWest','tsavoEast']},
+    {id:'samburu-laikipia',name:'Samburu + Laikipia',color:'#C8B88C',desc:'Nairobi - Ol Pejeta - Samburu: specie del nord e conservazione rinoceronti.',stops:['nairobi','olPejeta','samburu']},
+    {id:'migration-plus',name:'Great Migration Plus',color:'#F0CF93',desc:'Nairobi - Masai Mara - Nakuru/Naivasha, pensato per la stagione migrazione.',stops:['nairobi','mara','nakuru','naivasha']},
+    {id:'bush-beach',name:'Bush & Beach',color:'#80D0C7',desc:'Mara con estensione mare su Diani o Kisite, tra safari e oceano.',stops:['nairobi','mara','diani','kisite']},
+    {id:'grand-kenya',name:'Grand Kenya Signature',color:'#DFA4C8',desc:'Samburu - Ol Pejeta - Nakuru - Mara - Amboseli - Tsavo East in un unico itinerario lungo.',stops:['nairobi','samburu','olPejeta','nakuru','mara','amboseli','tsavoEast']},
+    {id:'north-expedition',name:'Northern Expedition',color:'#A7D2A1',desc:'Samburu e Meru con rientro su Rift Valley: più natura e meno folla.',stops:['nairobi','samburu','meru','nakuru']},
+    {id:'flyin-honeymoon',name:'Fly-in Honeymoon',color:'#F6B37B',desc:'Mara e Amboseli con voli interni, finale romantico su Diani/Watamu.',stops:['nairobi','mara','amboseli','diani','watamu']},
+    {id:'ultimate-loop',name:'Ultimate Kenya Loop',color:'#C3B4FF',desc:'Nord, Rift, Mara, Amboseli, Tsavo e costa: il giro più completo (16-18 giorni).',stops:['nairobi','samburu','meru','olPejeta','naivasha','nakuru','mara','amboseli','tsavoWest','tsavoEast','kisite']}
+  ];
+
+  const view={w:700,h:620,pad:64};
+  const allLons=[...kenyaRing.map(p=>p[0]),...Object.values(points).map(p=>p[1])];
+  const allLats=[...kenyaRing.map(p=>p[1]),...Object.values(points).map(p=>p[0])];
+  const minLon=Math.min(...allLons),maxLon=Math.max(...allLons);
+  const minLat=Math.min(...allLats),maxLat=Math.max(...allLats);
+  const geoW=maxLon-minLon,geoH=maxLat-minLat;
+  const scale=Math.min((view.w-view.pad*2)/geoW,(view.h-view.pad*2)/geoH);
+  const offX=((view.w-view.pad*2)-geoW*scale)/2;
+  const offY=((view.h-view.pad*2)-geoH*scale)/2;
+
+  function project(lat,lon){
+    const x=view.pad+offX+(lon-minLon)*scale;
+    const y=view.h-view.pad-offY-(lat-minLat)*scale;
+    return {x:+x.toFixed(2),y:+y.toFixed(2)};
+  }
+  function smoothPath(list){
+    if(list.length<2)return '';
+    let d=`M${list[0].x} ${list[0].y}`;
+    for(let i=1;i<list.length;i++){
+      const p0=list[i-1],p1=list[i];
+      const mx=((p0.x+p1.x)/2).toFixed(2);
+      const my=((p0.y+p1.y)/2).toFixed(2);
+      d+=` Q${p0.x} ${p0.y} ${mx} ${my}`;
+      if(i===list.length-1)d+=` T${p1.x} ${p1.y}`;
+    }
+    return d;
+  }
+
+  const countryCoords=kenyaRing.map(([lon,lat])=>project(lat,lon));
+  countryPath.setAttribute('d',`M${countryCoords.map(p=>`${p.x} ${p.y}`).join(' L')} Z`);
+
+  const pointRoutes={};
+  routes.forEach(r=>r.stops.forEach(s=>{
+    pointRoutes[s]=pointRoutes[s]||[];
+    if(!pointRoutes[s].includes(r.id)) pointRoutes[s].push(r.id);
+  }));
+
+  routesLayer.innerHTML=routes.map(r=>{
+    const list=r.stops.map(s=>project(points[s][0],points[s][1]));
+    return `<path class="km-route" data-route-id="${r.id}" style="color:${r.color};stroke:${r.color}" d="${smoothPath(list)}"></path>`;
+  }).join('');
+
+  pointsLayer.innerHTML=Object.entries(points).map(([key,[lat,lon]])=>{
+    const p=project(lat,lon);
+    return `<circle class="km-point-halo" cx="${p.x}" cy="${p.y}" r="8"></circle><circle class="km-point" data-key="${key}" data-routes="${(pointRoutes[key]||[]).join(',')}" cx="${p.x}" cy="${p.y}" r="4.1"></circle>`;
+  }).join('');
+
+  const labelOffset={
+    nairobi:[10,-10],
+    tsavoEast:[8,18],
+    tsavoWest:[8,16],
+    taita:[8,16],
+    amboseli:[8,16],
+    mara:[8,16],
+    nakuru:[8,-10],
+    naivasha:[8,-10],
+    hellsGate:[8,18],
+    samburu:[8,-10],
+    olPejeta:[8,16],
+    meru:[8,16],
+    diani:[10,20],
+    watamu:[10,-8],
+    kisite:[10,20]
+  };
+  const labelMap={
+    nairobi:'Nairobi',
+    tsavoEast:'Tsavo E',
+    tsavoWest:'Tsavo W',
+    taita:'Taita',
+    amboseli:'Amboseli',
+    mara:'Masai Mara',
+    nakuru:'Nakuru',
+    naivasha:'Naivasha',
+    hellsGate:"Hell's Gate",
+    samburu:'Samburu',
+    olPejeta:'Ol Pejeta',
+    meru:'Meru',
+    diani:'Diani',
+    watamu:'Watamu',
+    kisite:'Kisite'
+  };
+  labelsLayer.innerHTML=Object.entries(points).map(([key,[lat,lon]])=>{
+    const p=project(lat,lon),off=labelOffset[key]||[8,14];
+    const label=labelMap[key]||key;
+    return `<text class="km-label" x="${p.x+off[0]}" y="${p.y+off[1]}">${label}</text>`;
+  }).join('');
+
+  function setActive(routeId){
+    cards.forEach(c=>c.classList.toggle('active',c.dataset.routeId===routeId));
+    document.querySelectorAll('.km-route').forEach(p=>p.classList.toggle('active',p.dataset.routeId===routeId));
+    document.querySelectorAll('.km-point').forEach(p=>{
+      const ids=(p.dataset.routes||'').split(',').filter(Boolean);
+      p.classList.toggle('active',ids.includes(routeId));
+    });
+    const route=routes.find(r=>r.id===routeId);
+    if(route&&caption) caption.textContent=`${route.name}: ${route.desc}`;
+  }
+
+  cards.forEach(card=>{
+    const id=card.dataset.routeId;
+    card.addEventListener('mouseenter',()=>setActive(id));
+    card.addEventListener('focus',()=>setActive(id));
+    card.addEventListener('click',()=>setActive(id));
+  });
+
+  setActive('rift-classic');
+}
+initKenyaAtlasMap();
+
+/* ================================================================
+   HERO CANVAS
+================================================================ */
+(function(){
+  const c=document.getElementById('hero-canvas');
+  const ctx=c.getContext('2d');
+  let W,H,t=0;
+  const orbs=[
+    {rx:0.7,ry:0.3,r:380,col:'rgba(200,140,50,',amp:55,sp:0.002},
+    {rx:0.15,ry:0.65,r:290,col:'rgba(120,50,20,',amp:45,sp:0.0025},
+    {rx:0.5,ry:0.85,r:310,col:'rgba(160,90,25,',amp:38,sp:0.0018},
+    {rx:0.88,ry:0.7,r:200,col:'rgba(80,30,8,',amp:30,sp:0.003},
+  ];
+  const phases=orbs.map(()=>Math.random()*Math.PI*2);
+  function resize(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight}
+  resize();window.addEventListener('resize',resize);
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,0,H);
+    bg.addColorStop(0,'#2A1D13');bg.addColorStop(.45,'#3D2A1C');
+    bg.addColorStop(.8,'#523723');bg.addColorStop(1,'#2C1F14');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    t+=.008;
+    orbs.forEach((o,i)=>{
+      const bx=o.rx*W,by=o.ry*H;
+      const x=bx+Math.sin(t*o.sp*1000+phases[i])*o.amp;
+      const y=by+Math.cos(t*o.sp*700+phases[i])*o.amp*.6;
+      const g=ctx.createRadialGradient(x,y,0,x,y,o.r);
+      g.addColorStop(0,o.col+'0.2)');g.addColorStop(.5,o.col+'0.07)');g.addColorStop(1,o.col+'0)');
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,o.r,0,Math.PI*2);ctx.fill();
+    });
+    const h2=ctx.createLinearGradient(0,H*.55,0,H);
+    h2.addColorStop(0,'rgba(214,145,76,0.15)');h2.addColorStop(1,'rgba(43,32,22,0.22)');
+    ctx.fillStyle=h2;ctx.fillRect(0,0,W,H);
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+/* ================================================================
+   EXP CANVAS (savanna painting)
+================================================================ */
+function initExpCanvas(){
+  const c=document.getElementById('exp-canvas');
+  if(!c)return;
+  const ctx=c.getContext('2d');
+  function resize(){
+    c.width=c.offsetWidth;c.height=c.offsetHeight;paint();
+  }
+  function paint(){
+    const W=c.width,H=c.height;
+    ctx.clearRect(0,0,W,H);
+    const bg=ctx.createLinearGradient(0,0,W*.8,H);
+    bg.addColorStop(0,'#3A4A32');bg.addColorStop(.5,'#5A4733');bg.addColorStop(1,'#2A3427');
+    ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+    // Sun
+    const sx=W*.62,sy=H*.28;
+    const sun=ctx.createRadialGradient(sx,sy,0,sx,sy,H*.35);
+    sun.addColorStop(0,'rgba(255,200,80,.55)');sun.addColorStop(.3,'rgba(220,120,30,.22)');
+    sun.addColorStop(.7,'rgba(150,60,10,.07)');sun.addColorStop(1,'transparent');
+    ctx.fillStyle=sun;ctx.beginPath();ctx.arc(sx,sy,H*.35,0,Math.PI*2);ctx.fill();
+    ctx.fillStyle='rgba(255,220,100,.22)';ctx.beginPath();ctx.arc(sx,sy,H*.1,0,Math.PI*2);ctx.fill();
+    // Ground
+    ctx.fillStyle='rgba(28,40,19,.84)';
+    ctx.beginPath();ctx.moveTo(0,H*.6);
+    ctx.quadraticCurveTo(W*.3,H*.5,W*.65,H*.57);
+    ctx.quadraticCurveTo(W*.8,H*.62,W,H*.55);
+    ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fill();
+    // Acacia
+    function acacia(tx,ty,s){
+      ctx.fillStyle='rgba(21,32,15,.88)';
+      ctx.fillRect(tx-3*s,ty,6*s,H*.3*s);
+      [[0,-10,70,30],[-35,12,42,18],[32,8,36,16]].forEach(([dx,dy,rx,ry])=>{
+        ctx.beginPath();ctx.ellipse(tx+dx*s,ty+dy*s,rx*s,ry*s,0,0,Math.PI*2);ctx.fill();
+      });
+    }
+    acacia(W*.7,H*.34,1);acacia(W*.18,H*.52,.7);
+    // Giraffe
+    ctx.fillStyle='rgba(18,30,12,.84)';
+    const gx=W*.44,gy=H*.38;
+    ctx.fillRect(gx-3,gy,6,H*.2);
+    ctx.beginPath();ctx.ellipse(gx,gy-10,8,10,0,0,Math.PI*2);ctx.fill();
+    ctx.beginPath();ctx.ellipse(gx,gy+H*.22,12,16,0,0,Math.PI*2);ctx.fill();
+  }
+  resize();window.addEventListener('resize',resize);
+}
+
+/* ================================================================
+   MODAL CANVAS
+================================================================ */
+function drawModalCanvas(idx){
+  const s=SAFARIS[idx];
+  const img=document.getElementById('m-hero-img');
+  if(img && s.img) img.src=s.img;
+}
+
+/* ================================================================
+   ROUTER
+================================================================ */
+const VALID_PAGES=['home','safari','esperienze','destinazioni','recensioni','contatti'];
+let currentPage='home';
+let isTransitioning=false;
+
+function normalizePage(page){
+  return VALID_PAGES.includes(page)?page:'home';
+}
+function readHashPage(){
+  return normalizePage((window.location.hash||'').replace('#',''));
+}
+function writeHash(page,mode='push'){
+  const next = `#${page}`;
+  if(mode==='replace') history.replaceState({page},'',next);
+  else history.pushState({page},'',next);
+}
+function closeTransientUI(){
+  document.getElementById('safari-modal').classList.remove('open');
+  document.getElementById('feat-popup').classList.remove('open');
+  document.getElementById('modal-backdrop').classList.remove('open');
+  document.body.style.overflow='';
+}
+function updateProgressUI(){
+  const nav=document.getElementById('main-nav');
+  const progress=document.getElementById('progress');
+  const pg=document.getElementById('page-'+currentPage);
+  if(!pg)return;
+  const start=Math.max(0,pg.offsetTop);
+  const max=Math.max(1,pg.scrollHeight-window.innerHeight);
+  const y=Math.min(max,Math.max(0,window.scrollY-start));
+  const pct=Math.min(1,y/max);
+  progress.style.transform=`scaleX(${pct})`;
+  nav.classList.toggle('solid',currentPage!=='home' || window.scrollY>60);
+}
+
+function navigate(page,e){
+  page=normalizePage(page);
+  if(e)e.preventDefault();
+  if(page===currentPage||isTransitioning)return;
+  isTransitioning=true;
+  writeHash(page,'push');
+  const wipe=document.getElementById('page-wipe');
+  gsap.set(wipe,{yPercent:100});
+  gsap.to(wipe,{
+    yPercent:0,duration:.5,ease:'power3.in',
+    onComplete:()=>{
+      showPage(page,{resetScroll:true});
+      gsap.to(wipe,{yPercent:-100,duration:.5,ease:'power3.out',delay:.08,
+        onComplete:()=>{
+          gsap.set(wipe,{yPercent:100});
+          isTransitioning=false;
+          animatePageIn(page);
+        }
+      });
+    }
+  });
+}
+
+function showPage(page,{resetScroll=true}={}){
+  page=normalizePage(page);
+  closeTransientUI();
+  document.querySelectorAll('.page').forEach(p=>{
+    p.classList.remove('active');
+  });
+  const target=document.getElementById('page-'+page);
+  target.classList.add('active');
+  if(resetScroll){
+    window.scrollTo(0,0);
+  }
+  currentPage=page;
+  updateNav(page);
+  updateProgressUI();
+  // Init canvases if needed
+  if(page==='esperienze')setTimeout(initExpCanvas,100);
+}
+
+function updateNav(page){
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active',a.dataset.page===page);
+  });
+}
+
+function animatePageIn(page){
+  const pg=document.getElementById('page-'+page);
+  const targets=pg.querySelectorAll('.display-xl,.display-lg,.display-md,.section-label,.body-lg,.safari-row,.feat-card,.rec-card,.dest-card,.zone-card,.contact-info,.contact-form');
+  gsap.from(targets,{y:40,opacity:0,duration:.8,ease:'power3.out',stagger:.06,clearProps:'all'});
+}
+
+// Refresh/back-forward safe initialization
+if('scrollRestoration' in history) history.scrollRestoration='manual';
+const initialPage=readHashPage();
+showPage(initialPage,{resetScroll:true});
+if(!window.location.hash) writeHash(initialPage,'replace');
+window.addEventListener('popstate',()=>{
+  const target=readHashPage();
+  if(target===currentPage)return;
+  showPage(target,{resetScroll:true});
+  animatePageIn(target);
+});
+window.addEventListener('hashchange',()=>{
+  const target=readHashPage();
+  if(target===currentPage)return;
+  showPage(target,{resetScroll:true});
+  animatePageIn(target);
+});
+
+/* ================================================================
+   SAFARI MODAL
+================================================================ */
+function openSafariModal(idx){
+  const s=SAFARIS[idx];
+  document.getElementById('m-tag').textContent=s.tag;
+  document.getElementById('m-title').textContent=s.title;
+  document.getElementById('m-price').textContent=s.note || 'Durata personalizzabile';
+  document.getElementById('m-price-2').textContent='Classe e durata su richiesta';
+
+  document.getElementById('m-facts').innerHTML=s.facts.map(f=>`
+    <div class="mqf">
+      <div class="mqf-icon">${f.icon}</div>
+      <span class="mqf-val">${f.val}</span>
+      <span class="mqf-lbl">${f.lbl}</span>
+    </div>`).join('');
+
+  document.getElementById('m-desc').textContent=s.desc;
+  document.getElementById('m-itin').innerHTML=s.itin.map(d=>`
+    <div class="itin-day">
+      <span class="itin-num">${d.g}</span>
+      <div class="itin-content">
+        <p class="itin-title">${d.t}</p>
+        <p class="itin-desc">${d.d}</p>
+      </div>
+    </div>`).join('');
+
+  const checkSVG='<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>';
+  const minusSVG='<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/></svg>';
+  document.getElementById('m-inc').innerHTML=s.inc.map(i=>`<div class="check-item in">${checkSVG}<span>${i}</span></div>`).join('');
+  document.getElementById('m-exc').innerHTML=s.exc.map(i=>`<div class="check-item ex">${minusSVG}<span>${i}</span></div>`).join('');
+
+  drawModalCanvas(idx);
+
+  const backdrop=document.getElementById('modal-backdrop');
+  const modal=document.getElementById('safari-modal');
+  backdrop.classList.add('open');
+  setTimeout(()=>modal.classList.add('open'),10);
+  document.body.style.overflow='hidden';
+
+  gsap.from('.modal-hero-content,.modal-body,.modal-cta',{y:30,opacity:0,duration:.6,ease:'power3.out',stagger:.08,delay:.3});
+}
+
+function closeModal(){
+  const backdrop=document.getElementById('modal-backdrop');
+  const modal=document.getElementById('safari-modal');
+  modal.classList.remove('open');
+  setTimeout(()=>{backdrop.classList.remove('open');document.body.style.overflow='';},600);
+}
+
+/* ================================================================
+   FEATURE POPUP
+================================================================ */
+function openFeatModal(idx){
+  const f=FEATS[idx];
+  document.getElementById('fp-icon').innerHTML=f.icon;
+  document.getElementById('fp-title').textContent=f.title;
+  document.getElementById('fp-body').innerHTML=f.body;
+  const checkSVG='<svg class="icon icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M20 6L9 17l-5-5"/></svg>';
+  document.getElementById('fp-points').innerHTML=f.points.map(p=>`<div class="fpp-item">${checkSVG}<span>${p}</span></div>`).join('');
+  document.getElementById('modal-backdrop').classList.add('open');
+  setTimeout(()=>document.getElementById('feat-popup').classList.add('open'),10);
+  document.body.style.overflow='hidden';
+}
+
+function closeFeatModal(){
+  document.getElementById('feat-popup').classList.remove('open');
+  setTimeout(()=>{document.getElementById('modal-backdrop').classList.remove('open');document.body.style.overflow='';},400);
+}
+
+// Close modal on backdrop click
+document.getElementById('modal-backdrop').addEventListener('click',function(e){
+  if(e.target!==this)return;
+  if(document.getElementById('safari-modal').classList.contains('open')) closeModal();
+  if(document.getElementById('feat-popup').classList.contains('open')) closeFeatModal();
+});
+document.addEventListener('keydown',e=>{
+  if(e.key!=='Escape')return;
+  if(document.getElementById('safari-modal').classList.contains('open')) closeModal();
+  if(document.getElementById('feat-popup').classList.contains('open')) closeFeatModal();
+});
+
+/* ================================================================
+   CURSOR
+================================================================ */
+const curDot=document.getElementById('cur-dot');
+const curRing=document.getElementById('cur-ring');
+const curLabel=document.getElementById('cur-label');
+let mx=window.innerWidth/2,my=window.innerHeight/2,rx=mx,ry=my;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;curDot.style.left=mx+'px';curDot.style.top=my+'px';curLabel.style.left=mx+'px';curLabel.style.top=my+'px';});
+(function animCur(){rx+=(mx-rx)*.1;ry+=(my-ry)*.1;curRing.style.left=rx+'px';curRing.style.top=ry+'px';requestAnimationFrame(animCur);})();
+
+document.querySelectorAll('.hp-card,.safari-row,.feat-card,.dest-card,.rec-card,.zone-card').forEach(el=>{
+  const label=el.dataset.hover||'Scopri';
+  el.addEventListener('mouseenter',()=>{curLabel.textContent=label;document.body.classList.add('is-hovering');});
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('is-hovering'));
+});
+document.querySelectorAll('.btn-fill,.btn-outline-gold,.nav-cta,.form-submit,.modal-close,.feat-popup-close,.sr-btn,.modal-cta a').forEach(el=>{
+  el.addEventListener('mouseenter',()=>document.body.classList.add('is-hovering-btn'));
+  el.addEventListener('mouseleave',()=>document.body.classList.remove('is-hovering-btn'));
+});
+
+/* Magnetic buttons */
+document.querySelectorAll('.btn-fill,.nav-cta,.btn-outline-gold').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    const dx=(e.clientX-r.left-r.width/2)*.25;
+    const dy=(e.clientY-r.top-r.height/2)*.25;
+    btn.style.transform=`translate(${dx}px,${dy}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{btn.style.transform='';});
+});
+
+/* ================================================================
+   LOADER
+================================================================ */
+const lbar=document.getElementById('lbar');
+const lnum=document.getElementById('lnum');
+const llogo=document.querySelector('.loader-logo');
+const lnumEl=document.getElementById('lnum');
+gsap.to(llogo,{opacity:1,duration:.5,delay:.2});
+gsap.to(lnumEl,{opacity:1,duration:.4,delay:.3});
+let cnt=0;
+const iv=setInterval(()=>{
+  cnt=Math.min(cnt+Math.floor(Math.random()*14)+3,100);
+  lnum.textContent=cnt;
+  lbar.style.width=cnt+'%';
+  if(cnt>=100){
+    clearInterval(iv);
+    setTimeout(()=>{
+      gsap.to('#loader',{
+        clipPath:'inset(0 0 100% 0)',
+        duration:1,ease:'power4.inOut',
+        onStart:()=>{document.getElementById('loader').style.clipPath='inset(0 0 0% 0)'},
+        onComplete:()=>{
+          document.getElementById('loader').style.display='none';
+          if(currentPage==='home') animPageHome();
+          else animatePageIn(currentPage);
+          updateProgressUI();
+        }
+      });
+    },250);
+  }
+},75);
+
+/* ================================================================
+   HOME INTRO ANIMATION
+================================================================ */
+function animPageHome(){
+  gsap.from('.hero-kicker',{y:20,opacity:0,duration:.9,ease:'power3.out',delay:.1});
+  gsap.from('.hero-headline .inner',{yPercent:110,duration:1.1,ease:'power4.out',stagger:.1,delay:.25});
+  gsap.from('.hero-desc,.hero-actions,.scroll-cue',{y:24,opacity:0,duration:.9,ease:'power3.out',stagger:.1,delay:.6});
+  gsap.from('.hero-badge',{scale:.85,opacity:0,duration:1.2,ease:'elastic.out(1,.85)',delay:.9});
+  gsap.from('.home-stats .stat-col',{y:30,opacity:0,duration:.7,ease:'power3.out',stagger:.08,delay:.4,
+    scrollTrigger:{trigger:'.home-stats',start:'top 85%'}});
+}
+/* ================================================================
+   NAV SCROLL / PROGRESS
+=============================================================== */
+let isScrollTicking=false;
+window.addEventListener('scroll',()=>{
+  if(isScrollTicking)return;
+  isScrollTicking=true;
+  requestAnimationFrame(()=>{
+    updateProgressUI();
+    isScrollTicking=false;
+  });
+},{passive:true});
+
+/* ================================================================
+   SMOOTH NAV CLICKS
+================================================================ */
+document.querySelectorAll('a[href="#"]').forEach(a=>{
+  if(!a.onclick)a.addEventListener('click',e=>e.preventDefault());
+});
+
+/* ================================================================
+   FORM SUBMIT
+================================================================ */
+function submitForm(){
+  const email=document.getElementById('f-email');
+  if(!email.value||!email.value.includes('@')){
+    gsap.from('#f-email',{x:-8,duration:.06,repeat:6,yoyo:true,ease:'none'});
+    email.focus();return;
+  }
+  const btn=document.querySelector('.form-submit span');
+  gsap.to('.contact-form',{scale:.99,duration:.1,yoyo:true,repeat:1,
+    onComplete:()=>{btn.textContent='Richiesta inviata. Ti contatteremo presto!';}
+  });
+}
+
+/* ================================================================
+   GSAP PAGE-LEVEL SCROLL ANIMATIONS
+================================================================ */
+// Stagger appear for elements entering viewport within active page
+function setupPageAnimations(){
+  // These work on the static DOM since pages switch
+  gsap.utils.toArray('.safari-row').forEach((el,i)=>{
+    gsap.from(el,{x:-30,opacity:0,duration:.7,ease:'power3.out',delay:i*.05,
+      scrollTrigger:{trigger:el,start:'top 88%',scroller:'#page-safari'}
+    });
+  });
+  gsap.utils.toArray('.rec-card').forEach((el,i)=>{
+    gsap.from(el,{y:30,opacity:0,duration:.7,ease:'power3.out',delay:i*.04,
+      scrollTrigger:{trigger:el,start:'top 88%',scroller:'#page-recensioni'}
+    });
+  });
+  gsap.utils.toArray('.dest-card').forEach((el,i)=>{
+    gsap.from(el,{y:24,opacity:0,duration:.6,ease:'power3.out',delay:i*.06,
+      scrollTrigger:{trigger:el,start:'top 88%',scroller:'#page-destinazioni'}
+    });
+  });
+  gsap.utils.toArray('.zone-card').forEach((el,i)=>{
+    gsap.from(el,{y:28,opacity:0,duration:.65,ease:'power3.out',delay:i*.04,
+      scrollTrigger:{trigger:el,start:'top 88%'}
+    });
+  });
+}
+setTimeout(setupPageAnimations,500);
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
